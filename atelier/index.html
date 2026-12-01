@@ -85,6 +85,7 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
 .product h3{margin:7px 0 4px;color:#f0dfb6;font:400 clamp(17px,2.1vw,23px)/1.5 "Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.12em;text-shadow:0 1px 12px #020817}
 .product p{max-width:490px;margin:4px auto 0;color:rgba(239,229,207,.9);font:13px/1.9 "Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.06em;text-shadow:0 1px 10px #020817}
 .product .price{margin-top:6px;color:#ddc99c;font-size:12px;letter-spacing:.1em}
+.product-copy-art[hidden]{display:none}
 .product-copy-art{display:block;width:min(620px,96%);height:auto;margin:4px auto 3px;filter:drop-shadow(0 1px 9px rgba(0,0,0,.55)) drop-shadow(0 0 5px var(--animal-soft))}
 .product button,.order-submit{margin:12px 0 0;padding:9px 17px;border:1px solid color-mix(in srgb,var(--animal) 68%,transparent);background:rgba(5,14,28,.22);color:#f2e5c7;font:12px "Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.12em;cursor:pointer;transition:background .3s,box-shadow .3s,transform .3s}
 .product button,.order-submit{border:0;background:transparent;padding:2px 8px}
@@ -149,6 +150,7 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
     </article>
     <article class="product" data-product="pod">
       <figure class="product-media"><img src="../assets/catalog/sleep-pod.jpg" alt="月牙形人寵共用喵眠艙" loading="lazy" decoding="async"></figure>
+      <div class="product-variant-copy" hidden><h3>開口多邊形鳥巢</h3><p>開口朝上的多邊形淺巢，搭配深色編織內襯。</p></div>
       <img class="product-copy-art" src="../assets/art/product-pod.svg?v=20261119" alt="喵眠艙。月牙艙體為人與貓咪延伸舒適尺寸，內襯與光色可選，依照陪伴習慣細緻訂製。依尺寸與材質報價。"><button type="button" data-select-product="喵眠艙" aria-label="選擇喵眠艙"><img src="../assets/art/cta-select.svg?v=20261119" alt="選擇此珍藏"></button>
     </article>
     <article class="product" data-product="chair">
@@ -161,6 +163,7 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
     </article>
     <article class="product" data-product="companion">
       <figure class="product-media"><img src="../assets/catalog/companion-stand.jpg" alt="可依寵物體型調整的陪伴支架" loading="lazy" decoding="async"></figure>
+      <div class="product-variant-copy" hidden><h3>鳥籠與籠外棲架</h3><p>細欄鳥籠與獨立木棲枝支架，搭配小月亮夜燈。</p></div>
       <img class="product-copy-art" src="../assets/art/product-companion.svg?v=20261119" alt="毛陪陪視線支架。依毛孩體型與設備高度調整，遊戲途中也能一眼看見小小隊友。依尺寸與材質報價。"><button type="button" data-select-product="毛陪陪視線支架" aria-label="選擇毛陪陪視線支架"><img src="../assets/art/cta-select.svg?v=20261119" alt="選擇此珍藏"></button>
     </article>
     <article class="product" data-product="keyboard">
@@ -175,7 +178,7 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
       <div class="field"><label for="customerName">訂購人姓名</label><input id="customerName" name="customerName" autocomplete="name" required placeholder="請輸入姓名"></div>
       <div class="field"><label for="customerPhone">聯絡電話</label><input id="customerPhone" name="customerPhone" type="tel" autocomplete="tel" required placeholder="請輸入電話"></div>
       <div class="field wide"><label for="customerEmail">電子郵件</label><input id="customerEmail" name="customerEmail" type="email" autocomplete="email" placeholder="選填，展示表單不會寄信"></div>
-      <div class="field"><label for="productChoice">心儀珍藏</label><select id="productChoice" name="product" required><option value="">請選擇商品</option><option>月影電競全套</option><option>喵眠艙</option><option>月芽電競椅</option><option>星流照護餵食器</option><option>毛陪陪視線支架</option><option>星月訂製鍵盤</option></select></div>
+      <div class="field"><label for="productChoice">心儀珍藏</label><select id="productChoice" name="product" required><option value="">請選擇商品</option><option>月影電競全套</option><option value="喵眠艙" data-raven-label="開口多邊形鳥巢">喵眠艙</option><option>月芽電競椅</option><option>星流照護餵食器</option><option value="毛陪陪視線支架" data-raven-label="鳥籠與籠外棲架">毛陪陪視線支架</option><option>星月訂製鍵盤</option></select></div>
       <div class="field"><label for="animalChoice">守護圖騰</label><select id="animalChoice" name="animal"><option>月弦貓</option><option>琥珀狐</option><option>霜狼</option><option>月桂兔</option><option>森語鹿</option><option>暮棕熊</option><option>星夜鴉</option><option>曜焰龍</option></select></div>
       <div class="field"><label for="frameChoice">外框材質</label><select id="frameChoice" name="frame"><option>月亮金屬細框</option><option>鏤空木作太陽框架</option><option>依商品建議</option></select></div>
       <div class="field"><label for="colorChoice">主色偏好</label><input id="colorChoice" name="color" placeholder="例：森林綠、琥珀橘"></div>
@@ -195,21 +198,29 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
 </main>
 <script>
 (()=>{
- const animals={cat:['#71627f','黑紫・金屬月亮框架'],fox:['#a08a69','淺沙岩大地色・木作太陽框架'],wolf:['#929ba8','冷灰・香檳金・太陽圖騰'],rabbit:['#bd929c','白粉沙漠玫瑰・木作太陽框架'],deer:['#929e82','白綠鼠尾草・木作太陽框架'],bear:['#80644f','深咖啡大地色・金屬月亮框架'],raven:['#6c6b82','深靛灰紫・金屬月亮框架'],dragon:['#925b61','黑紅酒紅・金屬月亮框架']};
- const paletteNames={cat:'黑紫',fox:'沙岩駝色',wolf:'冷灰',rabbit:'沙漠玫瑰粉',deer:'鼠尾草綠',bear:'咖啡大地色',raven:'深靛灰紫',dragon:'黑紅酒紅'};
+ const animals={cat:['#71627f','黑紫・金屬月亮框架'],fox:['#a08a69','淺沙岩大地色・木作太陽框架'],wolf:['#929ba8','冷灰・香檳金・太陽圖騰'],rabbit:['#bd929c','白粉沙漠玫瑰・木作太陽框架'],deer:['#929e82','白綠鼠尾草・木作太陽框架'],bear:['#80644f','深咖啡大地色・金屬月亮框架'],raven:['#6c6b82','墨黑・虹彩黑曜石・金屬月亮'],dragon:['#925b61','黑紅酒紅・金屬月亮框架']};
+ const paletteNames={cat:'黑紫',fox:'沙岩駝色',wolf:'冷灰',rabbit:'沙漠玫瑰粉',deer:'鼠尾草綠',bear:'咖啡大地色',raven:'墨黑',dragon:'黑紅酒紅'};
  const names={cat:'月弦貓',fox:'琥珀狐',wolf:'霜狼',rabbit:'月桂兔',deer:'森語鹿',bear:'暮棕熊',raven:'星夜鴉',dragon:'曜焰龍'};
  const art={
-  gaming:{wolf:'../assets/catalog/frost-wolf-gaming.jpg?v=20261127',fox:'../assets/catalog/amber-fox-gaming.jpg?v=20261126',rabbit:'../assets/catalog/wood-gaming-rabbit.jpg?v=20261120g',deer:'../assets/catalog/wood-gaming-deer.jpg?v=20261120g'},
-  keyboard:{wolf:'../assets/catalog/frost-wolf-keyboard.jpg?v=20261127',dragon:'../assets/catalog/luxury-dragon-keyboard.jpg?v=20261126',fox:'../assets/catalog/amber-fox-keyboard.jpg?v=20261126',rabbit:'../assets/catalog/wood-keyboard-rabbit.jpg?v=20261120g',deer:'../assets/catalog/wood-keyboard-deer.jpg?v=20261120g'},
-  pod:{wolf:'../assets/catalog/frost-wolf-pod.jpg?v=20261127',fox:'../assets/catalog/amber-fox-pod.jpg?v=20261126',rabbit:'../assets/catalog/wood-pod-rabbit.jpg?v=20261120g',deer:'../assets/catalog/wood-pod-deer.jpg?v=20261120g'},
-  chair:{wolf:'../assets/catalog/frost-wolf-chair.jpg?v=20261127',dragon:'../assets/catalog/luxury-dragon-chair.jpg?v=20261126',fox:'../assets/catalog/amber-fox-chair.jpg?v=20261126',rabbit:'../assets/catalog/crescent-chair-herbivore.jpg?v=20261120g',deer:'../assets/catalog/crescent-chair-deer.jpg?v=20261120g'},
-  feeder:{fox:'../assets/catalog/amber-fox-feeder.jpg?v=20261126',rabbit:'../assets/catalog/wood-feeder-rabbit.jpg?v=20261120g',deer:'../assets/catalog/wood-feeder-deer.jpg?v=20261120g',cat:'../assets/catalog/moonstring-cat-feeder.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-feeder.jpg?v=20261127',bear:'../assets/catalog/bear-feeder.jpg?v=20261120h',raven:'../assets/catalog/raven-feeder.jpg?v=20261120h',dragon:'../assets/catalog/luxury-dragon-feeder.jpg?v=20261126'},
-  companion:{wolf:'../assets/catalog/frost-wolf-companion.jpg?v=20261127',fox:'../assets/catalog/amber-fox-companion.jpg?v=20261126',rabbit:'../assets/catalog/rabbit-companion.jpg?v=20261120g',deer:'../assets/catalog/deer-companion.jpg?v=20261120g',carnivore:'../assets/catalog/companion-stand-carnivore.jpg?v=20261120f',herbivore:'../assets/catalog/companion-stand-herbivore.jpg?v=20261120f'}
+  gaming:{raven:'../assets/catalog/starry-raven-gaming.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-gaming.jpg?v=20261127',fox:'../assets/catalog/amber-fox-gaming.jpg?v=20261126',rabbit:'../assets/catalog/wood-gaming-rabbit.jpg?v=20261120g',deer:'../assets/catalog/wood-gaming-deer.jpg?v=20261120g'},
+  keyboard:{raven:'../assets/catalog/starry-raven-keyboard.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-keyboard.jpg?v=20261127',dragon:'../assets/catalog/luxury-dragon-keyboard.jpg?v=20261126',fox:'../assets/catalog/amber-fox-keyboard.jpg?v=20261126',rabbit:'../assets/catalog/wood-keyboard-rabbit.jpg?v=20261120g',deer:'../assets/catalog/wood-keyboard-deer.jpg?v=20261120g'},
+  pod:{raven:'../assets/catalog/starry-raven-pod.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-pod.jpg?v=20261127',fox:'../assets/catalog/amber-fox-pod.jpg?v=20261126',rabbit:'../assets/catalog/wood-pod-rabbit.jpg?v=20261120g',deer:'../assets/catalog/wood-pod-deer.jpg?v=20261120g'},
+  chair:{raven:'../assets/catalog/starry-raven-chair.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-chair.jpg?v=20261127',dragon:'../assets/catalog/luxury-dragon-chair.jpg?v=20261126',fox:'../assets/catalog/amber-fox-chair.jpg?v=20261126',rabbit:'../assets/catalog/crescent-chair-herbivore.jpg?v=20261120g',deer:'../assets/catalog/crescent-chair-deer.jpg?v=20261120g'},
+  feeder:{fox:'../assets/catalog/amber-fox-feeder.jpg?v=20261126',rabbit:'../assets/catalog/wood-feeder-rabbit.jpg?v=20261120g',deer:'../assets/catalog/wood-feeder-deer.jpg?v=20261120g',cat:'../assets/catalog/moonstring-cat-feeder.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-feeder.jpg?v=20261127',bear:'../assets/catalog/bear-feeder.jpg?v=20261120h',raven:'../assets/catalog/starry-raven-feeder.jpg?v=20261127',dragon:'../assets/catalog/luxury-dragon-feeder.jpg?v=20261126'},
+  companion:{raven:'../assets/catalog/starry-raven-companion.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-companion.jpg?v=20261127',fox:'../assets/catalog/amber-fox-companion.jpg?v=20261126',rabbit:'../assets/catalog/rabbit-companion.jpg?v=20261120g',deer:'../assets/catalog/deer-companion.jpg?v=20261120g',carnivore:'../assets/catalog/companion-stand-carnivore.jpg?v=20261120f',herbivore:'../assets/catalog/companion-stand-herbivore.jpg?v=20261120f'}
  };
  const welcome=document.getElementById('animalWelcome');
  const note=document.getElementById('animalMaterialNote');
  const darkAnimals=new Set(['cat','bear','raven','dragon']);
  const catOverrides={gaming:'../assets/catalog/moonstring-cat-gaming.jpg?v=20261127',keyboard:'../assets/catalog/moonstring-cat-keyboard.jpg?v=20261127',chair:'../assets/catalog/moonstring-cat-chair.jpg?v=20261127',pod:'../assets/catalog/moonstring-cat-pod.jpg?v=20261127',companion:'../assets/catalog/moonstring-cat-companion-nightlight.jpg?v=20261127'};
+ const productChoice=document.getElementById('productChoice'),animalChoice=document.getElementById('animalChoice');
+ function updateProductLabels(){
+   const ravenSelected=animalChoice.value===names.raven;
+   productChoice.querySelectorAll('[data-raven-label]').forEach(option=>{
+     option.label=ravenSelected?option.dataset.ravenLabel:option.textContent;
+   });
+ }
+ animalChoice.addEventListener('change',updateProductLabels);
  const validAnimal=key=>Object.hasOwn(animals,key);
  function chooseAnimal(key,save=true){
    if(!validAnimal(key))key='cat';
@@ -225,23 +236,33 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
        if(key==='cat'||key==='fox'||key==='dragon')media.dataset.keyboardRoom=key;
        else delete media.dataset.keyboardRoom;
      }
-     if(src){img.src=src;img.alt=`${names[key]}主題的${card.querySelector('.product-copy-art')?.alt?.split('。')[0]||'訂製商品'}，配合${desc}設計。`}
+     const defaultCopy=card.querySelector('.product-copy-art'),variantCopy=card.querySelector('.product-variant-copy');
+     let productName=defaultCopy.alt.split('。')[0];
+     if(variantCopy){
+       const ravenSelected=key==='raven';
+       defaultCopy.hidden=ravenSelected;
+       variantCopy.hidden=!ravenSelected;
+       if(ravenSelected)productName=variantCopy.querySelector('h3').textContent;
+       card.querySelector('[data-select-product]').setAttribute('aria-label',`選擇${productName}`);
+     }
+     if(src){img.src=src;img.alt=`${names[key]}主題的${productName}，配合${desc}設計。`}
    });
    const line=`目前的守護動物：${names[key]}｜${desc}`;welcome.alt=line;
    welcome.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 100"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#a98b52"/><stop offset=".5" stop-color="#f0dfa9"/><stop offset="1" stop-color="#b9985b"/></linearGradient></defs><path d="M90 52h150m720 0h150" stroke="${accent}" fill="none" opacity=".85"/><text x="550" y="64" text-anchor="middle" fill="url(#g)" font-family="Noto Serif TC,BiauKai,KaiTi,serif" font-size="31" letter-spacing="4">${line}</text></svg>`);
    note.textContent=key==="wolf"?"淺色風格｜冷灰皮革・灰絨・香檳金｜太陽圖騰":lightTheme?`淺色風格｜木作 70%・${paletteNames[key]} 20%・暖白 10%｜太陽木架`:`深色風格｜${paletteNames[key]} × 深色金屬｜月亮框架`;
-   document.getElementById('animalChoice').value=names[key];
+   animalChoice.value=names[key];
+   updateProductLabels();
    document.getElementById('frameChoice').value=lightTheme?'鏤空木作太陽框架':'月亮金屬細框';
    document.getElementById('colorChoice').placeholder=`${paletteNames[key]}・低飽和搭配`;
    if(save){try{localStorage.setItem('amoAnimalTheme',key)}catch{}}
  }
  document.querySelectorAll('.animal-tab').forEach(tab=>tab.addEventListener('click',()=>chooseAnimal(tab.dataset.animal)));
  let saved='cat';try{saved=localStorage.getItem('amoAnimalTheme')||'cat'}catch{}chooseAnimal(saved,false);
- document.querySelectorAll('[data-select-product]').forEach(button=>button.addEventListener('click',()=>{document.getElementById('productChoice').value=button.dataset.selectProduct;document.getElementById('order').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('customerName').focus({preventScroll:true});}));
+ document.querySelectorAll('[data-select-product]').forEach(button=>button.addEventListener('click',()=>{productChoice.value=button.dataset.selectProduct;document.getElementById('order').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('customerName').focus({preventScroll:true});}));
  const areas={'臺北市':'中正區,大同區,中山區,松山區,大安區,萬華區,信義區,士林區,北投區,內湖區,南港區,文山區','新北市':'板橋區,三重區,中和區,永和區,新莊區,新店區,土城區,蘆洲區,樹林區,汐止區,淡水區,五股區,泰山區,林口區,深坑區,石碇區,坪林區,三芝區,石門區,八里區,平溪區,雙溪區,貢寮區,金山區,萬里區,烏來區','桃園市':'桃園區,中壢區,大溪區,楊梅區,蘆竹區,大園區,龜山區,八德區,龍潭區,平鎮區,新屋區,觀音區,復興區','臺中市':'中區,東區,南區,西區,北區,西屯區,南屯區,北屯區,豐原區,大里區,太平區,清水區,沙鹿區,大甲區,霧峰區,烏日區,神岡區,大肚區,大雅區,后里區,東勢區,新社區,潭子區,石岡區,外埔區,大安區,和平區','臺南市':'中西區,東區,南區,北區,安平區,安南區,永康區,歸仁區,新化區,左鎮區,玉井區,楠西區,南化區,仁德區,關廟區,龍崎區,官田區,麻豆區,佳里區,西港區,七股區,將軍區,學甲區,北門區,新營區,後壁區,白河區,東山區,六甲區,下營區,柳營區,鹽水區,善化區,大內區,山上區,新市區,安定區','高雄市':'新興區,前金區,苓雅區,鹽埕區,鼓山區,旗津區,前鎮區,三民區,楠梓區,小港區,左營區,仁武區,大社區,岡山區,路竹區,阿蓮區,田寮區,燕巢區,橋頭區,梓官區,彌陀區,永安區,湖內區,鳳山區,大寮區,林園區,鳥松區,大樹區,旗山區,美濃區,六龜區,內門區,杉林區,甲仙區,桃源區,那瑪夏區,茂林區,茄萣區','基隆市':'仁愛區,信義區,中正區,中山區,安樂區,暖暖區,七堵區','新竹市':'東區,北區,香山區','嘉義市':'東區,西區','新竹縣':'竹北市,竹東鎮,新埔鎮,關西鎮,湖口鄉,新豐鄉,芎林鄉,橫山鄉,北埔鄉,寶山鄉,峨眉鄉,尖石鄉,五峰鄉','苗栗縣':'苗栗市,頭份市,竹南鎮,後龍鎮,通霄鎮,苑裡鎮,卓蘭鎮,造橋鄉,西湖鄉,頭屋鄉,公館鄉,銅鑼鄉,三義鄉,大湖鄉,獅潭鄉,三灣鄉,南庄鄉,泰安鄉','彰化縣':'彰化市,員林市,鹿港鎮,和美鎮,田中鎮,溪湖鎮,二林鎮,北斗鎮,花壇鄉,芬園鄉,大村鄉,永靖鄉,社頭鄉,埔心鄉,埔鹽鄉,秀水鄉,福興鄉,線西鄉,伸港鄉,芳苑鄉,大城鄉,竹塘鄉,溪州鄉,埤頭鄉,田尾鄉,二水鄉','南投縣':'南投市,埔里鎮,草屯鎮,竹山鎮,集集鎮,名間鄉,鹿谷鄉,中寮鄉,魚池鄉,國姓鄉,水里鄉,信義鄉,仁愛鄉','雲林縣':'斗六市,斗南鎮,虎尾鎮,西螺鎮,土庫鎮,北港鎮,古坑鄉,大埤鄉,莿桐鄉,林內鄉,二崙鄉,崙背鄉,麥寮鄉,東勢鄉,褒忠鄉,台西鄉,元長鄉,四湖鄉,口湖鄉,水林鄉','嘉義縣':'太保市,朴子市,布袋鎮,大林鎮,民雄鄉,溪口鄉,新港鄉,六腳鄉,東石鄉,義竹鄉,鹿草鄉,水上鄉,中埔鄉,竹崎鄉,梅山鄉,番路鄉,大埔鄉,阿里山鄉','屏東縣':'屏東市,潮州鎮,東港鎮,恆春鎮,萬丹鄉,長治鄉,麟洛鄉,九如鄉,里港鄉,鹽埔鄉,高樹鄉,萬巒鄉,內埔鄉,竹田鄉,新埤鄉,枋寮鄉,新園鄉,崁頂鄉,林邊鄉,南州鄉,佳冬鄉,琉球鄉,車城鄉,滿州鄉,枋山鄉,三地門鄉,霧臺鄉,瑪家鄉,泰武鄉,來義鄉,春日鄉,獅子鄉,牡丹鄉','宜蘭縣':'宜蘭市,羅東鎮,蘇澳鎮,頭城鎮,礁溪鄉,壯圍鄉,員山鄉,冬山鄉,五結鄉,三星鄉,大同鄉,南澳鄉','花蓮縣':'花蓮市,鳳林鎮,玉里鎮,新城鄉,吉安鄉,壽豐鄉,光復鄉,豐濱鄉,瑞穗鄉,富里鄉,秀林鄉,萬榮鄉,卓溪鄉','臺東縣':'臺東市,成功鎮,關山鎮,卑南鄉,鹿野鄉,池上鄉,東河鄉,長濱鄉,太麻里鄉,大武鄉,綠島鄉,海端鄉,延平鄉,金峰鄉,達仁鄉,蘭嶼鄉','澎湖縣':'馬公市,湖西鄉,白沙鄉,西嶼鄉,望安鄉,七美鄉','金門縣':'金城鎮,金湖鎮,金沙鎮,金寧鄉,烈嶼鄉,烏坵鄉','連江縣':'南竿鄉,北竿鄉,莒光鄉,東引鄉'};
  const county=document.getElementById('county'),district=document.getElementById('district');Object.keys(areas).forEach(name=>county.add(new Option(name,name)));
  county.addEventListener('change',()=>{district.replaceChildren(new Option('選擇行政區',''));(areas[county.value]||'').split(',').filter(Boolean).forEach(name=>district.add(new Option(name,name)));district.disabled=!county.value;});
- document.getElementById('orderForm').addEventListener('submit',event=>{event.preventDefault();if(!event.currentTarget.reportValidity())return;const data=new FormData(event.currentTarget);const confirmation=document.getElementById('confirmation');confirmation.innerHTML=`<img src="../assets/art/order-confirmation.svg?v=20261119" alt="訂單心願已收到"><span>展示用訂單：${escapeText(data.get('product'))}・${escapeText(data.get('animal'))}</span><br><span>收件地區：${escapeText(data.get('county'))}${escapeText(data.get('district'))}</span><br><strong>預計 7–14 個工作天到貨</strong><br><small>本次僅模擬送出，資料未傳送也未保存。</small>`;confirmation.classList.add('visible');confirmation.scrollIntoView({behavior:'smooth',block:'center'});event.currentTarget.reset();district.replaceChildren(new Option('先選縣市',''));district.disabled=true;});
+ document.getElementById('orderForm').addEventListener('submit',event=>{event.preventDefault();if(!event.currentTarget.reportValidity())return;const data=new FormData(event.currentTarget);const confirmation=document.getElementById('confirmation');confirmation.innerHTML=`<img src="../assets/art/order-confirmation.svg?v=20261119" alt="訂單心願已收到"><span>展示用訂單：${escapeText(productChoice.selectedOptions[0].label)}・${escapeText(data.get('animal'))}</span><br><span>收件地區：${escapeText(data.get('county'))}${escapeText(data.get('district'))}</span><br><strong>預計 7–14 個工作天到貨</strong><br><small>本次僅模擬送出，資料未傳送也未保存。</small>`;confirmation.classList.add('visible');confirmation.scrollIntoView({behavior:'smooth',block:'center'});event.currentTarget.reset();updateProductLabels();district.replaceChildren(new Option('先選縣市',''));district.disabled=true;});
  function escapeText(value){return String(value||'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
 })();
 </script>
