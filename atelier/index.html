@@ -87,7 +87,9 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
 .product h3{margin:7px 0 4px;color:#f0dfb6;font:400 clamp(17px,2.1vw,23px)/1.5 "Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.12em;text-shadow:0 1px 12px #020817}
 .product p{max-width:490px;margin:4px auto 0;color:rgba(239,229,207,.9);font:13px/1.9 "Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.06em;text-shadow:0 1px 10px #020817}
 .product .price{margin-top:6px;color:#ddc99c;font-size:12px;letter-spacing:.1em}
-.product-copy-art[hidden]{display:none}
+.product-copy-art[hidden],.product[hidden]{display:none}
+.product[data-product="fountain"] h3{margin:0 0 .5em}
+.product[data-product="fountain"] p{margin:0}
 .product-copy-art{display:block;width:min(620px,96%);height:auto;margin:4px auto 3px;filter:drop-shadow(0 1px 9px rgba(0,0,0,.55)) drop-shadow(0 0 5px var(--animal-soft))}
 .product button,.order-submit{margin:12px 0 0;padding:9px 17px;border:1px solid color-mix(in srgb,var(--animal) 68%,transparent);background:rgba(5,14,28,.22);color:#f2e5c7;font:12px "Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.12em;cursor:pointer;transition:background .3s,box-shadow .3s,transform .3s}
 .product button,.order-submit{border:0;background:transparent;padding:2px 8px}
@@ -164,6 +166,11 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
       <figure class="product-media"><img src="../assets/catalog/smart-feeder.jpg" alt="自動補糧補水並具清潔功能的智慧寵物餵食器" loading="lazy" decoding="async"></figure>
       <img class="product-copy-art" src="../assets/art/product-feeder.svg?v=20261119" alt="星流照護餵食器。整合自動補糧、補水與清潔概念，外觀與容量可配合寵物及居家空間訂製。依容量與功能報價。"><button type="button" data-select-product="星流照護餵食器" aria-label="選擇星流照護餵食器"><img src="../assets/art/cta-select.svg?v=20261119" alt="選擇此珍藏"></button>
     </article>
+    <article class="product" data-product="fountain" hidden>
+      <figure class="product-media"><img alt="霜狼白晶寬泉飲水機" loading="lazy" decoding="async"></figure>
+      <div class="product-copy-art"><h3>白晶寬泉飲水機</h3><p>大型犬適用的寬口淺盆，後方弧口引出薄水流。依容量與材質報價。</p></div>
+      <button type="button" data-select-product="白晶寬泉飲水機" aria-label="選擇白晶寬泉飲水機"><img src="../assets/art/cta-select.svg?v=20261119" alt="選擇此珍藏"></button>
+    </article>
     <article class="product" data-product="companion">
       <figure class="product-media"><img src="../assets/catalog/companion-stand.jpg" alt="可依寵物體型調整的陪伴支架" loading="lazy" decoding="async"></figure>
       <div class="product-variant-copy" hidden><h3>鳥籠與籠外棲架</h3><p>細欄鳥籠與獨立木棲枝支架，搭配小月亮夜燈。</p></div>
@@ -181,7 +188,7 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
       <div class="field"><label for="customerName">訂購人姓名</label><input id="customerName" name="customerName" autocomplete="name" required placeholder="請輸入姓名"></div>
       <div class="field"><label for="customerPhone">聯絡電話</label><input id="customerPhone" name="customerPhone" type="tel" autocomplete="tel" required placeholder="請輸入電話"></div>
       <div class="field wide"><label for="customerEmail">電子郵件</label><input id="customerEmail" name="customerEmail" type="email" autocomplete="email" placeholder="選填，展示表單不會寄信"></div>
-      <div class="field"><label for="productChoice">心儀珍藏</label><select id="productChoice" name="product" required><option value="">請選擇商品</option><option>月影電競全套</option><option value="喵眠艙" data-raven-label="開口多邊形鳥巢">喵眠艙</option><option>月芽電競椅</option><option>星流照護餵食器</option><option value="毛陪陪視線支架" data-raven-label="鳥籠與籠外棲架">毛陪陪視線支架</option><option>星月訂製鍵盤</option></select></div>
+      <div class="field"><label for="productChoice">心儀珍藏</label><select id="productChoice" name="product" required><option value="">請選擇商品</option><option>月影電競全套</option><option value="喵眠艙" data-raven-label="開口多邊形鳥巢">喵眠艙</option><option>月芽電競椅</option><option>星流照護餵食器</option><option data-wolf-only hidden disabled>白晶寬泉飲水機</option><option value="毛陪陪視線支架" data-raven-label="鳥籠與籠外棲架">毛陪陪視線支架</option><option>星月訂製鍵盤</option></select></div>
       <div class="field"><label for="animalChoice">守護圖騰</label><select id="animalChoice" name="animal"><option>月弦貓</option><option>琥珀狐</option><option>霜狼</option><option>月桂兔</option><option>森語鹿</option><option>咖啡棕獅子</option><option>星夜鴉</option><option>曜焰龍</option></select></div>
       <div class="field"><label for="frameChoice">外框材質</label><select id="frameChoice" name="frame"><option>月亮金屬細框</option><option>鏤空木作太陽框架</option><option>依商品建議</option></select></div>
       <div class="field"><label for="colorChoice">主色偏好</label><input id="colorChoice" name="color" placeholder="例：森林綠、琥珀橘"></div>
@@ -205,11 +212,12 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
  const paletteNames={cat:'黑紫',fox:'沙岩駝色',wolf:'冷灰',rabbit:'沙漠玫瑰粉',deer:'鼠尾草綠',bear:'深咖啡棕',raven:'墨黑',dragon:'黑紅酒紅'};
  const names={cat:'月弦貓',fox:'琥珀狐',wolf:'霜狼',rabbit:'月桂兔',deer:'森語鹿',bear:'咖啡棕獅子',raven:'星夜鴉',dragon:'曜焰龍'};
  const art={
-  gaming:{bear:'../assets/catalog/coffee-lion-gaming.jpg?v=20261201',raven:'../assets/catalog/starry-raven-gaming.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-silver-gaming.png?v=20261202',fox:'../assets/catalog/amber-fox-gaming.jpg?v=20261126',rabbit:'../assets/catalog/wood-gaming-rabbit.jpg?v=20261120g',deer:'../assets/catalog/wood-gaming-deer.jpg?v=20261120g'},
+  gaming:{bear:'../assets/catalog/coffee-lion-gaming.jpg?v=20261201',raven:'../assets/catalog/starry-raven-gaming.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-aurora-desktop.png',dragon:'../assets/catalog/flame-dragon-desktop.png',fox:'../assets/catalog/amber-fox-gaming.jpg?v=20261126',rabbit:'../assets/catalog/wood-gaming-rabbit.jpg?v=20261120g',deer:'../assets/catalog/wood-gaming-deer.jpg?v=20261120g'},
   keyboard:{bear:'../assets/catalog/coffee-lion-keyboard.jpg?v=20261201',raven:'../assets/catalog/starry-raven-keyboard.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-silver-keyboard.png?v=20261202',dragon:'../assets/catalog/luxury-dragon-keyboard.jpg?v=20261126',fox:'../assets/catalog/amber-fox-keyboard.jpg?v=20261126',rabbit:'../assets/catalog/wood-keyboard-rabbit.jpg?v=20261120g',deer:'../assets/catalog/deer-leaf-crystal-keyboard.png?v=20261203'},
   pod:{bear:'../assets/catalog/coffee-lion-pod.jpg?v=20261201',raven:'../assets/catalog/starry-raven-pod.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-silver-pod.png?v=20261207-empty',fox:'../assets/catalog/amber-fox-pod.jpg?v=20261126',rabbit:'../assets/catalog/wood-pod-rabbit.jpg?v=20261120g',deer:'../assets/catalog/wood-pod-deer.jpg?v=20261120g'},
   chair:{bear:'../assets/catalog/coffee-lion-chair.jpg?v=20261201',raven:'../assets/catalog/starry-raven-chair.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-silver-chair.png?v=20261202',dragon:'../assets/catalog/luxury-dragon-chair.jpg?v=20261126',fox:'../assets/catalog/amber-fox-chair.jpg?v=20261126',rabbit:'../assets/catalog/crescent-chair-herbivore.jpg?v=20261120g',deer:'../assets/catalog/crescent-chair-deer.jpg?v=20261120g'},
-  feeder:{fox:'../assets/catalog/amber-fox-feeder.jpg?v=20261126',rabbit:'../assets/catalog/laurel-rabbit-feeder.png?v=20261202b',deer:'../assets/catalog/wood-feeder-deer.jpg?v=20261207-unified',cat:'../assets/catalog/moonstring-cat-feeder.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-silver-feeder.png?v=20261202',bear:'../assets/catalog/coffee-lion-feeder.jpg?v=20261201',raven:'../assets/catalog/starry-raven-feeder.jpg?v=20261127',dragon:'../assets/catalog/luxury-dragon-feeder.jpg?v=20261126'},
+  feeder:{fox:'../assets/catalog/amber-fox-feeder.jpg?v=20261126',rabbit:'../assets/catalog/laurel-rabbit-feeder.png?v=20261202b',deer:'../assets/catalog/wood-feeder-deer.jpg?v=20261207-unified',cat:'../assets/catalog/moonstring-cat-feeder.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-aurora-feeder.png',bear:'../assets/catalog/coffee-lion-feeder.jpg?v=20261201',raven:'../assets/catalog/starry-raven-feeder.jpg?v=20261127',dragon:'../assets/catalog/luxury-dragon-feeder.jpg?v=20261126'},
+  fountain:{wolf:'../assets/catalog/frost-wolf-white-crystal-fountain.png'},
   companion:{bear:'../assets/catalog/coffee-lion-companion.jpg?v=20261201',raven:'../assets/catalog/starry-raven-companion.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-silver-companion.png?v=20261202',fox:'../assets/catalog/amber-fox-companion.jpg?v=20261126',rabbit:'../assets/catalog/rabbit-companion.jpg?v=20261120g',deer:'../assets/catalog/deer-companion.jpg?v=20261120g',carnivore:'../assets/catalog/companion-stand-carnivore.jpg?v=20261120f',herbivore:'../assets/catalog/companion-stand-herbivore.jpg?v=20261120f'}
  };
  const welcome=document.getElementById('animalWelcome');
@@ -218,6 +226,9 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
  const catOverrides={gaming:'../assets/catalog/moonstring-cat-gaming.jpg?v=20261127',keyboard:'../assets/catalog/moonstring-cat-keyboard.jpg?v=20261127',chair:'../assets/catalog/moonstring-cat-chair.jpg?v=20261127',pod:'../assets/catalog/moonstring-cat-pod.jpg?v=20261127',companion:'../assets/catalog/moonstring-cat-companion-nightlight.jpg?v=20261127'};
  const productChoice=document.getElementById('productChoice'),animalChoice=document.getElementById('animalChoice');
  function updateProductLabels(){
+   const fountainOption=productChoice.querySelector('[data-wolf-only]');
+   fountainOption.hidden=fountainOption.disabled=animalChoice.value!==names.wolf;
+   if(fountainOption.disabled&&fountainOption.selected)productChoice.value='';
    const ravenSelected=animalChoice.value===names.raven;
    productChoice.querySelectorAll('[data-raven-label]').forEach(option=>{
      option.label=ravenSelected?option.dataset.ravenLabel:option.textContent;
@@ -233,6 +244,11 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
    document.querySelectorAll('.animal-tab').forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.animal===key)));
    document.querySelectorAll('.product').forEach(card=>{
      const kind=card.dataset.product,variants=art[kind],img=card.querySelector('.product-media img');if(!variants||!img)return;
+     if(kind==='fountain'){
+       card.hidden=!variants[key];
+       if(!card.hidden)img.src=variants[key];
+       return;
+     }
      const src=(key==='cat'?catOverrides[kind]:null)||variants[key]||(darkAnimals.has(key)?`../assets/catalog/${key}-${kind}.jpg?v=20261120g`:null)||(lightTheme?(variants.herbivore||variants.rabbit||variants.deer):variants.carnivore)||variants.carnivore;
      if(kind==='keyboard'){
        const media=img.parentElement;
