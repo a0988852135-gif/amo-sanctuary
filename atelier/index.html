@@ -112,6 +112,9 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
 .animal-label{font-size:8px;letter-spacing:.08em}.animal-tab[data-animal="fox"]::before{display:none}.animal-tab:nth-child(n+5){border-top:1px solid rgba(213,189,138,.18);padding-top:7px}.order-form{grid-template-columns:1fr}.field.wide,.order-form fieldset,.form-note,.order-submit{grid-column:1}.address-grid{grid-template-columns:1fr}.order-area{margin-top:35px;padding-inline:2px}}
 @media(prefers-reduced-motion:reduce){.animal-tab,.animal-tag-asset,.product button,.order-submit{transition:none}}
 </style>
+<style>
+.animal-art{position:relative;overflow:visible}.animal-tag-asset{position:relative}.animal-tab:hover,.animal-tab:focus-visible{z-index:5;position:relative}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -127,14 +130,14 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
   </section>
   <section class="animal-intro" aria-label="挑選守護動物"><img src="../assets/art/choose-animal.svg?v=20261119" alt="選一位守護動物，查看牠的專屬色彩與材質靈感。"></section>
   <nav class="animal-rail" id="animalRail" aria-label="守護動物">
-    <button class="animal-tab" type="button" data-animal="cat" data-name="月弦貓" aria-pressed="true" aria-label="選擇月弦貓"><span class="animal-art"><img class="animal-tag-asset" src="../assets/art/pendant-cat.png" alt="" aria-hidden="true"></span><span class="animal-label">CAT</span></button>
-    <button class="animal-tab" type="button" data-animal="bear" data-name="咖啡棕獅子" aria-pressed="false" aria-label="選擇咖啡棕獅子"><span class="animal-art"><img class="animal-tag-asset" src="../assets/art/pendant-bear.png?v=20261208b" alt="" aria-hidden="true"></span><span class="animal-label">LION</span></button>
-    <button class="animal-tab" type="button" data-animal="raven" data-name="星夜鴉" aria-pressed="false" aria-label="選擇星夜鴉"><span class="animal-art"><img class="animal-tag-asset" src="../assets/art/pendant-raven.png" alt="" aria-hidden="true"></span><span class="animal-label">RAVEN</span></button>
-    <button class="animal-tab" type="button" data-animal="dragon" data-name="曜焰龍" aria-pressed="false" aria-label="選擇曜焰龍"><span class="animal-art"><img class="animal-tag-asset" src="../assets/art/pendant-dragon.png" alt="" aria-hidden="true"></span><span class="animal-label">DRAGON</span></button>
-    <button class="animal-tab" type="button" data-animal="fox" data-name="琥珀狐" aria-pressed="false" aria-label="選擇琥珀狐"><span class="animal-art"><img class="animal-tag-asset" src="../assets/art/pendant-fox.png" alt="" aria-hidden="true"></span><span class="animal-label">FOX</span></button>
-    <button class="animal-tab" type="button" data-animal="wolf" data-name="霜狼" aria-pressed="false" aria-label="選擇霜狼"><span class="animal-art"><img class="animal-tag-asset" src="../assets/art/pendant-wolf.png" alt="" aria-hidden="true"></span><span class="animal-label">WOLF</span></button>
-    <button class="animal-tab" type="button" data-animal="rabbit" data-name="月桂兔" aria-pressed="false" aria-label="選擇月桂兔"><span class="animal-art"><img class="animal-tag-asset" src="../assets/art/pendant-rabbit.png?v=20261208b" alt="" aria-hidden="true"></span><span class="animal-label">RABBIT</span></button>
-    <button class="animal-tab" type="button" data-animal="deer" data-name="森語鹿" aria-pressed="false" aria-label="選擇森語鹿"><span class="animal-art"><img class="animal-tag-asset" src="../assets/art/pendant-deer.png" alt="" aria-hidden="true"></span><span class="animal-label">DEER</span></button>
+    <button class="animal-tab" type="button" data-animal="cat" data-name="月弦貓" aria-pressed="true" aria-label="選擇月弦貓"><span class="animal-art"><img class="animal-tag-asset" src="pendants/cat-still.webp" alt="" aria-hidden="true"></span><span class="animal-label">CAT</span></button>
+    <button class="animal-tab" type="button" data-animal="bear" data-name="咖啡棕獅子" aria-pressed="false" aria-label="選擇咖啡棕獅子"><span class="animal-art"><img class="animal-tag-asset" src="pendants/lion-still.webp" alt="" aria-hidden="true"></span><span class="animal-label">LION</span></button>
+    <button class="animal-tab" type="button" data-animal="raven" data-name="星夜鴉" aria-pressed="false" aria-label="選擇星夜鴉"><span class="animal-art"><img class="animal-tag-asset" src="pendants/raven-still.webp" alt="" aria-hidden="true"></span><span class="animal-label">RAVEN</span></button>
+    <button class="animal-tab" type="button" data-animal="dragon" data-name="曜焰龍" aria-pressed="false" aria-label="選擇曜焰龍"><span class="animal-art"><img class="animal-tag-asset" src="pendants/dragon-still.webp" alt="" aria-hidden="true"></span><span class="animal-label">DRAGON</span></button>
+    <button class="animal-tab" type="button" data-animal="fox" data-name="琥珀狐" aria-pressed="false" aria-label="選擇琥珀狐"><span class="animal-art"><img class="animal-tag-asset" src="pendants/fox-still.webp" alt="" aria-hidden="true"></span><span class="animal-label">FOX</span></button>
+    <button class="animal-tab" type="button" data-animal="wolf" data-name="霜狼" aria-pressed="false" aria-label="選擇霜狼"><span class="animal-art"><img class="animal-tag-asset" src="pendants/wolf-still.webp" alt="" aria-hidden="true"></span><span class="animal-label">WOLF</span></button>
+    <button class="animal-tab" type="button" data-animal="rabbit" data-name="月桂兔" aria-pressed="false" aria-label="選擇月桂兔"><span class="animal-art"><img class="animal-tag-asset" src="pendants/rabbit-still.webp" alt="" aria-hidden="true"></span><span class="animal-label">RABBIT</span></button>
+    <button class="animal-tab" type="button" data-animal="deer" data-name="森語鹿" aria-pressed="false" aria-label="選擇森語鹿"><span class="animal-art"><img class="animal-tag-asset" src="pendants/deer-still.webp" alt="" aria-hidden="true"></span><span class="animal-label">DEER</span></button>
   </nav>
   <img class="animal-welcome-art" id="animalWelcome" src="../assets/art/animal-current.svg?v=20261119" alt="目前的守護圖騰：月弦貓｜銀紫月色・金屬細節" aria-live="polite">
   <p class="animal-material-note" id="animalMaterialNote">深色系・月亮金屬・銀紫微光</p>
@@ -325,5 +328,6 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
 })();
 </script>
 <script src="../assets/animal-theme.js?v=20261120g"></script>
+<script src="pendants/motion.js"></script>
 </body></html>
 
