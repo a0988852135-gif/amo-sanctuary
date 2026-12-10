@@ -246,6 +246,7 @@ html[data-animal="fox"] .product-grid{grid-template-areas:"gaming feeder" "keybo
  const pausedCatalogKinds=new Set(['gaming','chair','pod','companion']);
  // Only these two replacement images have been approved for the Amber Fox catalog.
  const approvedFoxKinds=new Set(['gaming','chair']);
+ // The approved Raven perch replaces the old den and keeps six catalog slots.
  const isCatalogPaused=(animal,kind)=>(animal==='raven'&&kind==='pod')||(pausedCatalogAnimals.has(animal)&&pausedCatalogKinds.has(kind)&&!(animal==='fox'&&approvedFoxKinds.has(kind)));
  function updateProductLabels(){
    productChoice.querySelectorAll('[data-fountain]').forEach(option=>{
