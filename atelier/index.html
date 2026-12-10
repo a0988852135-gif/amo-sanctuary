@@ -290,6 +290,7 @@ html[data-animal="fox"] .product-grid{grid-template-areas:"gaming feeder" "keybo
    img.addEventListener('load',()=>updatePhotoFrame(img));
    if(img.complete)updatePhotoFrame(img);
  });
+ // Keep the two approved Rabbit accessory photos in one catalog slot.
  const rabbitAccessoryMedia={hay:[art.fountain.rabbit,'月桂兔月芽草架，空盆內有架高的圓角塑膠格片'],bottle:['../assets/catalog/laurel-rabbit-bottle-approved-20261210.jpg','月桂兔桂露掛式滾珠水瓶']};
  const rabbitAccessoryViews=document.getElementById('rabbitAccessoryViews');
  function setRabbitAccessoryView(view,img){
