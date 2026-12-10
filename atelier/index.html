@@ -80,8 +80,9 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
 .product p{max-width:490px;margin:4px auto 0;color:rgba(239,229,207,.9);font:13px/1.9 "Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.06em;text-shadow:0 1px 10px #020817}
 .product .price{margin-top:6px;color:#ddc99c;font-size:12px;letter-spacing:.1em}
 .product-copy-art[hidden],.product[hidden]{display:none}
-html:is([data-animal="cat"],[data-animal="fox"],[data-animal="deer"]) .product-grid{grid-template-areas:"feeder keyboard"}
-@media(max-width:700px){html:is([data-animal="cat"],[data-animal="fox"],[data-animal="deer"]) .product-grid{grid-template-areas:"feeder" "keyboard"}}
+html:is([data-animal="cat"],[data-animal="deer"]) .product-grid{grid-template-areas:"feeder keyboard"}
+html[data-animal="fox"] .product-grid{grid-template-areas:"gaming feeder" "keyboard chair"}
+@media(max-width:700px){html:is([data-animal="cat"],[data-animal="deer"]) .product-grid{grid-template-areas:"feeder" "keyboard"}html[data-animal="fox"] .product-grid{grid-template-areas:"gaming" "feeder" "keyboard" "chair"}}
 .product-named-copy h3,.product[data-product="fountain"] h3{margin:0 0 .5em}
 .product-named-copy p,.product[data-product="fountain"] p{margin:0}
 .product-copy-art{display:block;width:min(620px,96%);height:auto;margin:4px auto 3px;filter:drop-shadow(0 1px 9px rgba(0,0,0,.55)) drop-shadow(0 0 5px var(--animal-soft))}
@@ -225,10 +226,10 @@ html:is([data-animal="cat"],[data-animal="fox"],[data-animal="deer"]) .product-g
   dragon:{pod:'赤曜月弧窩',chair:'金龍踏月椅',fountain:'丹華牡丹飲水機'}
  };
  const art={
-  gaming:{bear:'../assets/catalog/coffee-lion-crystal-desktop.png',raven:'../assets/catalog/starry-raven-eclipse-desktop.png',wolf:'../assets/catalog/frost-wolf-display-desktop.png',dragon:'../assets/catalog/flame-dragon-desktop.png',fox:'../assets/catalog/amber-fox-gaming.jpg?v=20261126',rabbit:'../assets/catalog/wood-gaming-rabbit.jpg?v=20261120g',deer:'../assets/catalog/wood-gaming-deer.jpg?v=20261120g'},
+  gaming:{bear:'../assets/catalog/coffee-lion-crystal-desktop.png',raven:'../assets/catalog/starry-raven-eclipse-desktop.png',wolf:'../assets/catalog/frost-wolf-display-desktop.png',dragon:'../assets/catalog/flame-dragon-desktop.png',fox:'../assets/catalog/amber-fox-desk-approved-20261210.webp',rabbit:'../assets/catalog/wood-gaming-rabbit.jpg?v=20261120g',deer:'../assets/catalog/wood-gaming-deer.jpg?v=20261120g'},
   keyboard:Object.fromEntries(Object.keys(names).map(key=>[key,'keyboards/'+(key==='bear'?'lion':key)+'.webp'])),
   pod:{bear:'../assets/catalog/coffee-lion-climbing-lounge.png',raven:'../assets/catalog/starry-raven-pod.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-display-pod.png',fox:'../assets/catalog/amber-fox-pod.jpg?v=20261126',rabbit:'../assets/catalog/laurel-rabbit-angora-hide.png',dragon:'../assets/catalog/flame-dragon-ferret-hide.png',deer:'../assets/catalog/wood-pod-deer.jpg?v=20261120g'},
-  chair:{bear:'../assets/catalog/coffee-lion-crystal-chair.png',raven:'../assets/catalog/starry-raven-eclipse-chair.png',wolf:'../assets/catalog/frost-wolf-display-chair.png',dragon:'../assets/catalog/luxury-dragon-chair.jpg?v=20261126',fox:'../assets/catalog/amber-fox-chair.jpg?v=20261126',rabbit:'../assets/catalog/crescent-chair-herbivore.jpg?v=20261120g',deer:'../assets/catalog/crescent-chair-deer.jpg?v=20261120g'},
+  chair:{bear:'../assets/catalog/coffee-lion-crystal-chair.png',raven:'../assets/catalog/starry-raven-eclipse-chair.png',wolf:'../assets/catalog/frost-wolf-display-chair.png',dragon:'../assets/catalog/luxury-dragon-chair.jpg?v=20261126',fox:'../assets/catalog/amber-fox-chair-approved-20261210.webp',rabbit:'../assets/catalog/crescent-chair-herbivore.jpg?v=20261120g',deer:'../assets/catalog/crescent-chair-deer.jpg?v=20261120g'},
   feeder:{dragon:'feeders/dragon.webp',wolf:'feeders/wolf.webp',deer:'feeders/deer.webp',cat:'feeders/cat.webp',raven:'feeders/raven.webp',rabbit:'feeders/rabbit.webp',fox:'feeders/fox.webp',bear:'feeders/lion.webp'},
   fountain:{raven:'../assets/catalog/starry-raven-water-cup.png',bear:'../assets/catalog/coffee-lion-rock-fountain.png',rabbit:'../assets/catalog/laurel-rabbit-water-bottle.png',wolf:'../assets/catalog/frost-wolf-display-fountain.png',dragon:'../assets/catalog/flame-dragon-peony-fountain.png'},
   companion:{fox:'../assets/catalog/amber-fox-companion.jpg?v=20261126',deer:'../assets/catalog/deer-companion.jpg?v=20261120g',cat:'../assets/catalog/moonstring-cat-companion-nightlight.jpg?v=20261127'}
@@ -241,7 +242,8 @@ html:is([data-animal="cat"],[data-animal="fox"],[data-animal="deer"]) .product-g
  const productChoice=document.getElementById('productChoice'),animalChoice=document.getElementById('animalChoice');
  const pausedCatalogAnimals=new Set(['cat','fox','deer']);
  const pausedCatalogKinds=new Set(['gaming','chair','pod','companion']);
- const isCatalogPaused=(animal,kind)=>pausedCatalogAnimals.has(animal)&&pausedCatalogKinds.has(kind);
+ const approvedFoxKinds=new Set(['gaming','chair']);
+ const isCatalogPaused=(animal,kind)=>pausedCatalogAnimals.has(animal)&&pausedCatalogKinds.has(kind)&&!(animal==='fox'&&approvedFoxKinds.has(kind));
  function updateProductLabels(){
    productChoice.querySelectorAll('[data-fountain]').forEach(option=>{
      option.hidden=option.disabled=animalChoice.value!==names[option.dataset.fountain];
