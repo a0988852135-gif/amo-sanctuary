@@ -80,6 +80,8 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
 .product p{max-width:490px;margin:4px auto 0;color:rgba(239,229,207,.9);font:13px/1.9 "Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.06em;text-shadow:0 1px 10px #020817}
 .product .price{margin-top:6px;color:#ddc99c;font-size:12px;letter-spacing:.1em}
 .product-copy-art[hidden],.product[hidden]{display:none}
+html:is([data-animal="cat"],[data-animal="fox"],[data-animal="deer"]) .product-grid{grid-template-areas:"feeder keyboard"}
+@media(max-width:700px){html:is([data-animal="cat"],[data-animal="fox"],[data-animal="deer"]) .product-grid{grid-template-areas:"feeder" "keyboard"}}
 .product-named-copy h3,.product[data-product="fountain"] h3{margin:0 0 .5em}
 .product-named-copy p,.product[data-product="fountain"] p{margin:0}
 .product-copy-art{display:block;width:min(620px,96%);height:auto;margin:4px auto 3px;filter:drop-shadow(0 1px 9px rgba(0,0,0,.55)) drop-shadow(0 0 5px var(--animal-soft))}
@@ -189,7 +191,7 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
       <div class="field"><label for="customerName">訂購人姓名</label><input id="customerName" name="customerName" autocomplete="name" required placeholder="請輸入姓名"></div>
       <div class="field"><label for="customerPhone">聯絡電話</label><input id="customerPhone" name="customerPhone" type="tel" autocomplete="tel" required placeholder="請輸入電話"></div>
       <div class="field wide"><label for="customerEmail">電子郵件</label><input id="customerEmail" name="customerEmail" type="email" autocomplete="email" placeholder="選填，展示表單不會寄信"></div>
-      <div class="field"><label for="productChoice">心儀珍藏</label><select id="productChoice" name="product" required><option value="">請選擇商品</option><option>月影電競全套</option><option value="喵眠艙" data-product-name="pod">喵眠艙</option><option value="月芽電競椅" data-product-name="chair">月芽電競椅</option><option>星流照護餵食器</option><option data-fountain="wolf" hidden disabled>白晶寬泉飲水機</option><option data-fountain="raven" hidden disabled>星露飲水機</option><option data-fountain="bear" hidden disabled>暖岩飲水機</option><option data-fountain="rabbit" hidden disabled>桂露淺泉飲水機</option><option data-fountain="dragon" hidden disabled>丹華牡丹飲水機</option><option value="毛陪陪視線支架" data-companion>毛陪陪視線支架</option><option>星月訂製鍵盤</option></select></div>
+      <div class="field"><label for="productChoice">心儀珍藏</label><select id="productChoice" name="product" required><option value="">請選擇商品</option><option data-product-kind="gaming">月影電競全套</option><option value="喵眠艙" data-product-name="pod" data-product-kind="pod">喵眠艙</option><option value="月芽電競椅" data-product-name="chair" data-product-kind="chair">月芽電競椅</option><option>星流照護餵食器</option><option data-fountain="wolf" hidden disabled>白晶寬泉飲水機</option><option data-fountain="raven" hidden disabled>星露飲水機</option><option data-fountain="bear" hidden disabled>暖岩飲水機</option><option data-fountain="rabbit" hidden disabled>桂露淺泉飲水機</option><option data-fountain="dragon" hidden disabled>丹華牡丹飲水機</option><option value="毛陪陪視線支架" data-companion>毛陪陪視線支架</option><option>星月訂製鍵盤</option></select></div>
       <div class="field"><label for="animalChoice">守護圖騰</label><select id="animalChoice" name="animal"><option>月弦貓</option><option>琥珀狐</option><option>霜狼</option><option>月桂兔</option><option>森語鹿</option><option>咖啡棕獅子</option><option>星夜鴉</option><option>曜焰龍</option></select></div>
       <div class="field"><label for="frameChoice">外框材質</label><select id="frameChoice" name="frame"><option>月亮金屬細框</option><option>鏤空木作太陽框架</option><option>依商品建議</option></select></div>
       <div class="field"><label for="colorChoice">主色偏好</label><input id="colorChoice" name="color" placeholder="例：森林綠、琥珀橘"></div>
@@ -237,17 +239,25 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
  const darkAnimals=new Set(['cat','bear','raven','dragon']);
  const catOverrides={gaming:'../assets/catalog/moonstring-cat-gaming.jpg?v=20261127',chair:'../assets/catalog/moonstring-cat-chair.jpg?v=20261127',pod:'../assets/catalog/moonstring-cat-pod.jpg?v=20261127',companion:'../assets/catalog/moonstring-cat-companion-nightlight.jpg?v=20261127'};
  const productChoice=document.getElementById('productChoice'),animalChoice=document.getElementById('animalChoice');
+ const pausedCatalogAnimals=new Set(['cat','fox','deer']);
+ const pausedCatalogKinds=new Set(['gaming','chair','pod','companion']);
+ const isCatalogPaused=(animal,kind)=>pausedCatalogAnimals.has(animal)&&pausedCatalogKinds.has(kind);
  function updateProductLabels(){
    productChoice.querySelectorAll('[data-fountain]').forEach(option=>{
      option.hidden=option.disabled=animalChoice.value!==names[option.dataset.fountain];
      if(option.disabled&&option.selected)productChoice.value='';
    });
    const animalKey=Object.keys(names).find(key=>names[key]===animalChoice.value);
+   productChoice.querySelectorAll('[data-product-kind]').forEach(option=>{
+     const unavailable=isCatalogPaused(animalKey,option.dataset.productKind);
+     if(unavailable&&option.selected)productChoice.value='';
+     option.hidden=option.disabled=unavailable;
+   });
    productChoice.querySelectorAll('[data-product-name]').forEach(option=>{
      option.label=productNames[animalKey]?.[option.dataset.productName]||option.textContent;
    });
    productChoice.querySelectorAll('[data-companion]').forEach(option=>{
-     option.hidden=option.disabled=!art.companion[animalKey];
+     option.hidden=option.disabled=!art.companion[animalKey]||isCatalogPaused(animalKey,'companion');
      if(option.disabled&&option.selected)productChoice.value='';
    });
  }
@@ -275,6 +285,10 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
    document.querySelectorAll('.animal-tab').forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.animal===key)));
    document.querySelectorAll('.product').forEach(card=>{
      const kind=card.dataset.product,variants=art[kind],img=card.querySelector('.product-media img');if(!variants||!img)return;
+     if(pausedCatalogKinds.has(kind)){
+       card.hidden=isCatalogPaused(key,kind);
+       if(card.hidden){img.removeAttribute('src');img.parentElement.style.removeProperty('--product-photo');return;}
+     }
      if(kind==='companion'){
        card.hidden=!variants[key];
        if(card.hidden){img.removeAttribute('src');img.parentElement.style.removeProperty('--product-photo');return;}
