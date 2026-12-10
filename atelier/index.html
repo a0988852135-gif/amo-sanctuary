@@ -81,9 +81,6 @@ html[data-animal="raven"] .product[data-product="companion"]{grid-area:pod}
 .product p{max-width:490px;margin:4px auto 0;color:rgba(239,229,207,.9);font:13px/1.9 "Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.06em;text-shadow:0 1px 10px #020817}
 .product .price{margin-top:6px;color:#ddc99c;font-size:12px;letter-spacing:.1em}
 .product-copy-art[hidden],.product[hidden]{display:none}
-html[data-animal="cat"] .product-grid{grid-template-areas:"feeder keyboard"}
-html[data-animal="fox"] .product-grid{grid-template-areas:"gaming feeder" "keyboard chair"}
-@media(max-width:700px){html[data-animal="cat"] .product-grid{grid-template-areas:"feeder" "keyboard"}html[data-animal="fox"] .product-grid{grid-template-areas:"gaming" "feeder" "keyboard" "chair"}}
 .product-named-copy h3,.product[data-product="fountain"] h3{margin:0 0 .5em}
 .product-named-copy p,.product[data-product="fountain"] p{margin:0}
 .rabbit-accessory-views:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 12px}
@@ -199,7 +196,7 @@ html[data-animal="fox"] .product-grid{grid-template-areas:"gaming feeder" "keybo
       <div class="field"><label for="customerName">訂購人姓名</label><input id="customerName" name="customerName" autocomplete="name" required placeholder="請輸入姓名"></div>
       <div class="field"><label for="customerPhone">聯絡電話</label><input id="customerPhone" name="customerPhone" type="tel" autocomplete="tel" required placeholder="請輸入電話"></div>
       <div class="field wide"><label for="customerEmail">電子郵件</label><input id="customerEmail" name="customerEmail" type="email" autocomplete="email" placeholder="選填，展示表單不會寄信"></div>
-      <div class="field"><label for="productChoice">心儀珍藏</label><select id="productChoice" name="product" required><option value="">請選擇商品</option><option data-product-kind="gaming">月影電競全套</option><option value="喵眠艙" data-product-name="pod" data-product-kind="pod">喵眠艙</option><option value="月芽電競椅" data-product-name="chair" data-product-kind="chair">月芽電競椅</option><option>星流照護餵食器</option><option data-fountain="wolf" hidden disabled>白晶寬泉飲水機</option><option data-fountain="deer" hidden disabled>林澗掛式水壺</option><option data-fountain="raven" hidden disabled>星露飲水機</option><option data-fountain="bear" hidden disabled>暖岩飲水機</option><option data-fountain="rabbit" hidden disabled>桂露飲水與月芽草架</option><option data-fountain="dragon" hidden disabled>丹華牡丹飲水機</option><option value="毛陪陪視線支架" data-companion>毛陪陪視線支架</option><option>星月訂製鍵盤</option></select></div>
+      <div class="field"><label for="productChoice">心儀珍藏</label><select id="productChoice" name="product" required><option value="">請選擇商品</option><option data-product-kind="gaming">月影電競全套</option><option value="喵眠艙" data-product-name="pod" data-product-kind="pod">喵眠艙</option><option value="月芽電競椅" data-product-name="chair" data-product-kind="chair">月芽電競椅</option><option>星流照護餵食器</option><option data-fountain="cat" hidden disabled>月露飲水機</option><option data-fountain="fox" hidden disabled>蜜泉飲水機</option><option data-fountain="wolf" hidden disabled>白晶寬泉飲水機</option><option data-fountain="deer" hidden disabled>林澗掛式水壺</option><option data-fountain="raven" hidden disabled>星露飲水機</option><option data-fountain="bear" hidden disabled>暖岩飲水機</option><option data-fountain="rabbit" hidden disabled>桂露飲水與月芽草架</option><option data-fountain="dragon" hidden disabled>丹華牡丹飲水機</option><option value="毛陪陪視線支架" data-companion>毛陪陪視線支架</option><option>星月訂製鍵盤</option></select></div>
       <div class="field"><label for="animalChoice">守護圖騰</label><select id="animalChoice" name="animal"><option>月弦貓</option><option>琥珀狐</option><option>霜狼</option><option>月桂兔</option><option>森語鹿</option><option>咖啡棕獅子</option><option>星夜鴉</option><option>曜焰龍</option></select></div>
       <div class="field"><label for="frameChoice">外框材質</label><select id="frameChoice" name="frame"><option>月亮金屬細框</option><option>鏤空木作太陽框架</option><option>依商品建議</option></select></div>
       <div class="field"><label for="colorChoice">主色偏好</label><input id="colorChoice" name="color" placeholder="例：森林綠、琥珀橘"></div>
@@ -223,7 +220,7 @@ html[data-animal="fox"] .product-grid{grid-template-areas:"gaming feeder" "keybo
  const paletteNames={cat:'黑紫',fox:'沙岩駝色',wolf:'冷灰',rabbit:'沙漠玫瑰粉',deer:'鼠尾草綠',bear:'深咖啡棕',raven:'墨黑',dragon:'黑紅酒紅'};
  const names={cat:'月弦貓',fox:'琥珀狐',wolf:'霜狼',rabbit:'月桂兔',deer:'森語鹿',bear:'咖啡棕獅子',raven:'星夜鴉',dragon:'曜焰龍'};
  const productNames={
-  cat:{pod:'弦月喵眠艙',chair:'紫弦月芽椅',fountain:'月露飲水機'},
+  cat:{pod:'弦月貓塔',chair:'紫弦月芽椅',fountain:'月露飲水機'},
   fox:{pod:'蜜珀暖眠艙',chair:'琥光月芽椅',fountain:'蜜泉飲水機'},
   wolf:{pod:'霜晶低眠窩',chair:'極光月芽椅',fountain:'白晶寬泉飲水機'},
   rabbit:{pod:'桂影眠窩',chair:'桂月月芽椅',fountain:'桂露飲水與月芽草架'},
@@ -235,25 +232,22 @@ html[data-animal="fox"] .product-grid{grid-template-areas:"gaming feeder" "keybo
  const art={
   gaming:{bear:'../assets/catalog/coffee-lion-crystal-desktop.png',raven:'../assets/catalog/starry-raven-eclipse-desktop.png',wolf:'../assets/catalog/frost-wolf-display-desktop.png',dragon:'../assets/catalog/flame-dragon-desktop.png',fox:'../assets/catalog/amber-fox-desk-approved-20261210.webp',rabbit:'../assets/catalog/laurel-rabbit-desk-approved-20261210.jpg',deer:'../assets/catalog/forest-deer-desk-approved-20261210.jpg'},
   keyboard:Object.fromEntries(Object.keys(names).map(key=>[key,'keyboards/'+(key==='bear'?'lion':key)+'.webp'])),
-  pod:{bear:'../assets/catalog/coffee-lion-climbing-lounge.png',raven:'../assets/catalog/starry-raven-pod.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-display-pod.png',fox:'../assets/catalog/amber-fox-pod.jpg?v=20261126',rabbit:'../assets/catalog/laurel-rabbit-den-approved-20261210.jpg',dragon:'../assets/catalog/flame-dragon-ferret-hide.png',deer:'../assets/catalog/forest-deer-den-approved-20261210.jpg'},
+  pod:{bear:'../assets/catalog/coffee-lion-climbing-lounge.png',raven:'../assets/catalog/starry-raven-pod.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-display-pod.png',fox:'../assets/catalog/amber-fox-den-approved-20261210.jpg',rabbit:'../assets/catalog/laurel-rabbit-den-approved-20261210.jpg',dragon:'../assets/catalog/flame-dragon-den-approved-20261210.jpg',deer:'../assets/catalog/forest-deer-den-approved-20261210.jpg'},
   chair:{bear:'../assets/catalog/coffee-lion-crystal-chair.png',raven:'../assets/catalog/starry-raven-chair-approved-20261210.webp',wolf:'../assets/catalog/frost-wolf-display-chair.png',dragon:'../assets/catalog/flame-dragon-chair-approved-20261210.webp',fox:'../assets/catalog/amber-fox-chair-approved-20261210.webp',rabbit:'../assets/catalog/laurel-rabbit-chair-approved-20261210.webp',deer:'../assets/catalog/forest-deer-chair-approved-20261210.webp'},
   feeder:{dragon:'feeders/dragon.webp',wolf:'feeders/wolf.webp',deer:'feeders/deer.webp',cat:'feeders/cat.webp',raven:'feeders/raven.webp',rabbit:'feeders/rabbit.webp',fox:'feeders/fox.webp',bear:'feeders/lion.webp'},
-  fountain:{deer:'../assets/catalog/forest-deer-bottle-approved-20261210.jpg',raven:'../assets/catalog/starry-raven-cup-approved-20261210.webp',bear:'../assets/catalog/coffee-lion-rock-fountain.png',rabbit:'../assets/catalog/laurel-rabbit-hay-rack-approved-20261210.webp',wolf:'../assets/catalog/frost-wolf-display-fountain.png',dragon:'../assets/catalog/flame-dragon-peony-fountain.png'},
-  companion:{raven:'../assets/catalog/starry-raven-perch-approved-20261210.webp',fox:'../assets/catalog/amber-fox-companion.jpg?v=20261126',cat:'../assets/catalog/moonstring-cat-companion-nightlight.jpg?v=20261127'}
+  fountain:{cat:'../assets/catalog/moonstring-cat-fountain-approved-20261210.jpg',fox:'../assets/catalog/amber-fox-fountain-approved-20261210.jpg',deer:'../assets/catalog/forest-deer-bottle-approved-20261210.jpg',raven:'../assets/catalog/starry-raven-cup-approved-20261210.webp',bear:'../assets/catalog/coffee-lion-rock-fountain.png',rabbit:'../assets/catalog/laurel-rabbit-hay-rack-approved-20261210.webp',wolf:'../assets/catalog/frost-wolf-display-fountain.png',dragon:'../assets/catalog/flame-dragon-fountain-approved-20261210.jpg'},
+  companion:{raven:'../assets/catalog/starry-raven-perch-approved-20261210.webp'}
  };
  // The restored Deer catalog uses the approved hanging bottle in its sixth slot.
- const fountainDescriptions={deer:'森語鹿掛式水壺，透明水瓶搭配晶葉、鹿紋及欄杆固定座。依容量與材質報價。',raven:'欄杆固定式陶瓷水杯，搭配側邊木踏台。依尺寸與材質報價。',bear:'大型貓用長橢圓淺槽，橋式出水口搭配透明金箔飾面。依容量與材質報價。',rabbit:'同系列兩款配件：桂露掛式水瓶與月芽草架。草架為可拆式塑膠格片概念；點選圖片下方的按鈕可查看兩款原圖。',wolf:'大型犬適用的寬口淺盆，後方弧口引出薄水流。依容量與材質報價。',dragon:'深紅陶釉牡丹引出水流，金龍與赤鱗沿盆身和底座展開。依容量與材質報價。'};
+ const fountainDescriptions={cat:'暗紫淺盆、月牙出水口與黑色蕾絲飾面。依容量與材質報價。',fox:'香檳色淺盆搭配透明煙霧狐狸與細金邊。依容量與材質報價。',deer:'森語鹿掛式水壺，透明水瓶搭配晶葉、鹿紋及欄杆固定座。依容量與材質報價。',raven:'欄杆固定式陶瓷水杯，搭配側邊木踏台。依尺寸與材質報價。',bear:'大型貓用長橢圓淺槽，橋式出水口搭配透明金箔飾面。依容量與材質報價。',rabbit:'同系列兩款配件：桂露掛式水瓶與月芽草架。草架為可拆式塑膠格片概念；點選圖片下方的按鈕可查看兩款原圖。',wolf:'大型犬適用的寬口淺盆，後方弧口引出薄水流。依容量與材質報價。',dragon:'深紅陶釉牡丹引出水流，金龍與赤鱗沿盆身和底座展開。依容量與材質報價。'};
  const welcome=document.getElementById('animalWelcome');
  const note=document.getElementById('animalMaterialNote');
  const darkAnimals=new Set(['cat','bear','raven','dragon']);
- const catOverrides={gaming:'../assets/catalog/moonstring-cat-gaming.jpg?v=20261127',chair:'../assets/catalog/moonstring-cat-chair.jpg?v=20261127',pod:'../assets/catalog/moonstring-cat-pod.jpg?v=20261127',companion:'../assets/catalog/moonstring-cat-companion-nightlight.jpg?v=20261127'};
+ const catOverrides={gaming:'../assets/catalog/moonstring-cat-desk-approved-20261210.jpg',chair:'../assets/catalog/moonstring-cat-chair-approved-20261210.webp',pod:'../assets/catalog/moonstring-cat-tower-approved-20261210.jpg'};
  const productChoice=document.getElementById('productChoice'),animalChoice=document.getElementById('animalChoice');
- const pausedCatalogAnimals=new Set(['cat','fox']);
  const pausedCatalogKinds=new Set(['gaming','chair','pod','companion']);
- // Only these two replacement images have been approved for the Amber Fox catalog.
- const approvedFoxKinds=new Set(['gaming','chair']);
  // The approved Raven perch replaces the old den and keeps six catalog slots.
- const isCatalogPaused=(animal,kind)=>(animal==='raven'&&kind==='pod')||(pausedCatalogAnimals.has(animal)&&pausedCatalogKinds.has(kind)&&!(animal==='fox'&&approvedFoxKinds.has(kind)));
+ const isCatalogPaused=(animal,kind)=>animal==='raven'&&kind==='pod';
  function updateProductLabels(){
    productChoice.querySelectorAll('[data-fountain]').forEach(option=>{
      option.hidden=option.disabled=animalChoice.value!==names[option.dataset.fountain];
