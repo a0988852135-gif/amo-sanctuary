@@ -242,6 +242,7 @@ html[data-animal="fox"] .product-grid{grid-template-areas:"gaming feeder" "keybo
  const productChoice=document.getElementById('productChoice'),animalChoice=document.getElementById('animalChoice');
  const pausedCatalogAnimals=new Set(['cat','fox','deer']);
  const pausedCatalogKinds=new Set(['gaming','chair','pod','companion']);
+ // Only these two replacement images have been approved for the Amber Fox catalog.
  const approvedFoxKinds=new Set(['gaming','chair']);
  const isCatalogPaused=(animal,kind)=>pausedCatalogAnimals.has(animal)&&pausedCatalogKinds.has(kind)&&!(animal==='fox'&&approvedFoxKinds.has(kind));
  function updateProductLabels(){
