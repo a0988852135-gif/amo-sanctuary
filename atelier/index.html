@@ -55,33 +55,9 @@ html[data-animal="raven"] .product[data-product="companion"]{grid-area:pod}
   border-radius:clamp(7px,1.2vw,13px);background:#10101a;
   box-shadow:0 7px 16px rgba(2,6,19,.28)
 }
-.product-media::before{
-  content:"";position:absolute;inset:-16px;z-index:-1;
-  background:var(--product-photo) center/cover no-repeat;
-  filter:blur(22px) brightness(.76)
-}
-.product[data-product="keyboard"] .product-media img{object-fit:contain;mask-image:none}
+.product-media{aspect-ratio:var(--catalog-ratio,3 / 2)}
 .product-media img{display:block;width:100%;height:100%;object-fit:cover}
-.product-media[data-fit="tall"] img,.product-media[data-fit="wide"] img{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)
-}
-.product-media[data-fit="tall"] img{
-  width:auto;height:100%;
-  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)
-}
-.product-media[data-fit="wide"] img{
-  width:100%;height:auto;
-  mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)
-}
-/* Full silhouette for the Moonstring cat tower; retain the shared card shape. */
-html[data-animal="cat"] .product[data-product="pod"] .product-media::before{
-  filter:blur(26px) brightness(.53) saturate(.9);
-}
-html[data-animal="cat"] .product[data-product="pod"] .product-media img{
-  position:relative;inset:auto;transform:none;box-sizing:border-box;
-  width:100%;height:100%;padding:clamp(6px,1.45vw,17px);
-  object-fit:contain;object-position:center;mask-image:none;
-}
+.product-media[data-fit="native"] img{object-fit:contain}
 @media(max-width:700px){
   .product-grid{grid-template-areas:"gaming" "feeder" "keyboard" "fountain" "chair" "pod"}
   .product[data-product="companion"]{width:100%}
@@ -163,7 +139,7 @@ html[data-animal="cat"] .product[data-product="pod"] .product-media img{
       <img class="product-copy-art" src="../assets/art/product-gaming.svg?v=20261119" alt="月影電競全套。依守護動物配色，訂製外框材質、燈光與圖騰細節，為桌面構築專屬星域。依客製內容報價。"><button type="button" data-select-product="月影電競全套" aria-label="選擇月影電競全套"><img src="../assets/art/cta-select.svg?v=20261119" alt="選擇此珍藏"></button>
     </article>
     <article class="product" data-product="feeder">
-      <figure class="product-media"><img src="feeders/cat.webp" alt="自動補糧補水並具清潔功能的智慧寵物餵食器" loading="lazy" decoding="async"></figure>
+      <figure class="product-media"><img src="../assets/catalog/extended-20261210/cat-feeder.webp" alt="自動補糧補水並具清潔功能的智慧寵物餵食器" loading="lazy" decoding="async"></figure>
       <img class="product-copy-art" src="../assets/art/product-feeder.svg?v=20261119" alt="星流照護餵食器。整合自動補糧、補水與清潔概念，外觀與容量可配合寵物及居家空間訂製。依容量與功能報價。"><button type="button" data-select-product="星流照護餵食器" aria-label="選擇星流照護餵食器"><img src="../assets/art/cta-select.svg?v=20261119" alt="選擇此珍藏"></button>
     </article>
     <article class="product" data-product="keyboard">
@@ -239,20 +215,20 @@ html[data-animal="cat"] .product[data-product="pod"] .product-media img{
   dragon:{pod:'赤曜月弧窩',chair:'金龍踏月椅',fountain:'丹華牡丹飲水機'}
  };
  const art={
-  gaming:{bear:'../assets/catalog/coffee-lion-crystal-desktop.png',raven:'../assets/catalog/starry-raven-eclipse-desktop.png',wolf:'../assets/catalog/frost-wolf-display-desktop.png',dragon:'../assets/catalog/flame-dragon-desktop.png',fox:'../assets/catalog/amber-fox-desk-approved-20261210.webp',rabbit:'../assets/catalog/laurel-rabbit-desk-approved-20261210.jpg',deer:'../assets/catalog/forest-deer-desk-approved-20261210.jpg'},
+  gaming:{bear:'../assets/catalog/coffee-lion-crystal-desktop.png',raven:'../assets/catalog/starry-raven-eclipse-desktop.png',wolf:'../assets/catalog/frost-wolf-display-desktop.png',dragon:'../assets/catalog/flame-dragon-desktop.png',fox:'../assets/catalog/amber-fox-desk-approved-20261210.webp',rabbit:'../assets/catalog/laurel-rabbit-desk-approved-20261210.jpg',deer:'../assets/catalog/extended-20261210/deer-gaming.webp'},
   keyboard:Object.fromEntries(Object.keys(names).map(key=>[key,'keyboards/'+(key==='bear'?'lion':key)+'.webp'])),
   pod:{bear:'../assets/catalog/coffee-lion-climbing-lounge.png',raven:'../assets/catalog/starry-raven-pod.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-display-pod.png',fox:'../assets/catalog/amber-fox-den-approved-20261210.jpg',rabbit:'../assets/catalog/laurel-rabbit-den-approved-20261210.jpg',dragon:'../assets/catalog/flame-dragon-den-approved-20261210.jpg',deer:'../assets/catalog/forest-deer-den-approved-20261210.jpg'},
   chair:{bear:'../assets/catalog/coffee-lion-crystal-chair.png',raven:'../assets/catalog/starry-raven-chair-approved-20261210.webp',wolf:'../assets/catalog/frost-wolf-display-chair.png',dragon:'../assets/catalog/flame-dragon-chair-approved-20261210.webp',fox:'../assets/catalog/amber-fox-chair-approved-20261210.webp',rabbit:'../assets/catalog/laurel-rabbit-chair-approved-20261210.webp',deer:'../assets/catalog/forest-deer-chair-approved-20261210.webp'},
-  feeder:{dragon:'feeders/dragon.webp',wolf:'feeders/wolf.webp',deer:'feeders/deer.webp',cat:'feeders/cat.webp',raven:'feeders/raven.webp',rabbit:'feeders/rabbit.webp',fox:'feeders/fox.webp',bear:'feeders/lion.webp'},
-  fountain:{cat:'../assets/catalog/moonstring-cat-fountain-approved-20261210.jpg',fox:'../assets/catalog/amber-fox-fountain-approved-20261210.jpg',deer:'../assets/catalog/forest-deer-bottle-approved-20261210.jpg',raven:'../assets/catalog/starry-raven-cup-approved-20261210.webp',bear:'../assets/catalog/coffee-lion-rock-fountain.png',rabbit:'../assets/catalog/laurel-rabbit-hay-rack-approved-20261210.webp',wolf:'../assets/catalog/frost-wolf-display-fountain.png',dragon:'../assets/catalog/flame-dragon-fountain-approved-20261210.jpg'},
-  companion:{raven:'../assets/catalog/starry-raven-perch-approved-20261210.webp'}
+  feeder:{dragon:'../assets/catalog/extended-20261210/dragon-feeder.webp',wolf:'../assets/catalog/extended-20261210/wolf-feeder.webp',deer:'../assets/catalog/extended-20261210/deer-feeder.webp',cat:'../assets/catalog/extended-20261210/cat-feeder.webp',raven:'../assets/catalog/extended-20261210/raven-feeder.webp',rabbit:'../assets/catalog/extended-20261210/rabbit-feeder.webp',fox:'../assets/catalog/extended-20261210/fox-feeder.webp',bear:'../assets/catalog/extended-20261210/bear-feeder.webp'},
+  fountain:{cat:'../assets/catalog/moonstring-cat-fountain-approved-20261210.jpg',fox:'../assets/catalog/amber-fox-fountain-approved-20261210.jpg',deer:'../assets/catalog/extended-20261210/deer-fountain.webp',raven:'../assets/catalog/starry-raven-cup-approved-20261210.webp',bear:'../assets/catalog/coffee-lion-rock-fountain.png',rabbit:'../assets/catalog/laurel-rabbit-hay-rack-approved-20261210.webp',wolf:'../assets/catalog/frost-wolf-display-fountain.png',dragon:'../assets/catalog/flame-dragon-fountain-approved-20261210.jpg'},
+  companion:{raven:'../assets/catalog/extended-20261210/raven-pod.webp'}
  };
  // The restored Deer catalog uses the approved hanging bottle in its sixth slot.
  const fountainDescriptions={cat:'暗紫淺盆、月牙出水口與黑色蕾絲飾面。依容量與材質報價。',fox:'香檳色淺盆搭配透明煙霧狐狸與細金邊。依容量與材質報價。',deer:'森語鹿掛式水壺，透明水瓶搭配晶葉、鹿紋及欄杆固定座。依容量與材質報價。',raven:'欄杆固定式陶瓷水杯，搭配側邊木踏台。依尺寸與材質報價。',bear:'大型貓用長橢圓淺槽，橋式出水口搭配透明金箔飾面。依容量與材質報價。',rabbit:'同系列兩款配件：桂露掛式水瓶與月芽草架。草架為可拆式塑膠格片概念；點選圖片下方的按鈕可查看兩款原圖。',wolf:'大型犬適用的寬口淺盆，後方弧口引出薄水流。依容量與材質報價。',dragon:'深紅陶釉牡丹引出水流，金龍與赤鱗沿盆身和底座展開。依容量與材質報價。'};
  const welcome=document.getElementById('animalWelcome');
  const note=document.getElementById('animalMaterialNote');
  const darkAnimals=new Set(['cat','bear','raven','dragon']);
- const catOverrides={gaming:'../assets/catalog/moonstring-cat-desk-approved-20261210.jpg',chair:'../assets/catalog/moonstring-cat-chair-approved-20261210.webp',pod:'../assets/catalog/moonstring-cat-tower-approved-20261210.jpg'};
+ const catOverrides={gaming:'../assets/catalog/moonstring-cat-desk-approved-20261210.jpg',chair:'../assets/catalog/moonstring-cat-chair-approved-20261210.webp',pod:'../assets/catalog/extended-20261210/cat-pod.webp'};
  const productChoice=document.getElementById('productChoice'),animalChoice=document.getElementById('animalChoice');
  const pausedCatalogKinds=new Set(['gaming','chair','pod','companion']);
  // The approved Raven perch replaces the old den and keeps six catalog slots.
@@ -287,19 +263,21 @@ html[data-animal="cat"] .product[data-product="pod"] .product-media img{
    const waterBottle=/(?:water-bottle|-bottle-approved)/.test(img.getAttribute('src')||'');
    const canCrop=ratio>=1.45&&ratio<=1.55 ||
      (horizontalProduct&&!waterBottle&&ratio>=.97&&ratio<=1.15);
-   frame.dataset.fit=canCrop?'cover':ratio<1.5?'tall':'wide';
+   frame.dataset.fit=canCrop?'cover':'native';
+   if(canCrop)frame.style.removeProperty('--catalog-ratio');
+   else frame.style.setProperty('--catalog-ratio',img.naturalWidth+' / '+img.naturalHeight);
  }
  document.querySelectorAll('.product-media img').forEach(img=>{
    img.addEventListener('load',()=>updatePhotoFrame(img));
    if(img.complete)updatePhotoFrame(img);
  });
  // Keep the two approved Rabbit accessory photos in one catalog slot.
- const rabbitAccessoryMedia={hay:[art.fountain.rabbit,'月桂兔月芽草架，空盆內有架高的圓角塑膠格片'],bottle:['../assets/catalog/laurel-rabbit-bottle-approved-20261210.jpg','月桂兔桂露掛式滾珠水瓶']};
+ const rabbitAccessoryMedia={hay:[art.fountain.rabbit,'月桂兔月芽草架，空盆內有架高的圓角塑膠格片'],bottle:['../assets/catalog/extended-20261210/rabbit-bottle.webp','月桂兔桂露掛式滾珠水瓶']};
  const rabbitAccessoryViews=document.getElementById('rabbitAccessoryViews');
  function setRabbitAccessoryView(view,img){
    const visual=rabbitAccessoryMedia[view]||rabbitAccessoryMedia.hay;
    img.src=visual[0];img.alt=visual[1];
-   img.parentElement.style.setProperty('--product-photo','url("'+visual[0]+'")');
+   
    rabbitAccessoryViews.querySelectorAll('[data-rabbit-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.rabbitView===view)));
  }
  rabbitAccessoryViews.querySelectorAll('[data-rabbit-view]').forEach(button=>button.addEventListener('click',()=>{
@@ -317,18 +295,18 @@ html[data-animal="cat"] .product[data-product="pod"] .product-media img{
      const kind=card.dataset.product,variants=art[kind],img=card.querySelector('.product-media img');if(!variants||!img)return;
      if(pausedCatalogKinds.has(kind)){
        card.hidden=isCatalogPaused(key,kind);
-       if(card.hidden){img.removeAttribute('src');img.parentElement.style.removeProperty('--product-photo');return;}
+       if(card.hidden){img.removeAttribute('src');return;}
      }
      if(kind==='companion'){
        card.hidden=!variants[key];
-       if(card.hidden){img.removeAttribute('src');img.parentElement.style.removeProperty('--product-photo');return;}
+       if(card.hidden){img.removeAttribute('src');return;}
      }
      if(kind==='fountain'){
        card.hidden=!variants[key];
        if(!card.hidden){
          const title=productNames[key].fountain,description=fountainDescriptions[key],button=card.querySelector('[data-select-product]');
          img.src=variants[key];img.alt=names[key]+title;
-         img.parentElement.style.setProperty('--product-photo', 'url("'+variants[key]+'")');
+         
          card.querySelector('h3').textContent=title;card.querySelector('p').textContent=description;
          button.dataset.selectProduct=title;button.setAttribute('aria-label','選擇'+title);
          if(key==='rabbit')setRabbitAccessoryView('hay',img);
@@ -354,7 +332,7 @@ html[data-animal="cat"] .product[data-product="pod"] .product-media img{
        namedCopy.hidden=false;
      }
      card.querySelector('[data-select-product]').setAttribute('aria-label',`選擇${productName}`);
-     if(src){img.src=src;img.parentElement.style.setProperty('--product-photo', 'url("'+src+'")');img.alt=`${names[key]}主題的${productName}，配合${desc}設計。`}
+     if(src){img.src=src;img.alt=`${names[key]}主題的${productName}，配合${desc}設計。`}
    });
    const line=`目前的守護動物：${names[key]}｜${desc}`;welcome.alt=line;
    welcome.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 100"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#a98b52"/><stop offset=".5" stop-color="#f0dfa9"/><stop offset="1" stop-color="#b9985b"/></linearGradient></defs><path d="M90 52h150m720 0h150" stroke="${accent}" fill="none" opacity=".85"/><text x="550" y="64" text-anchor="middle" fill="url(#g)" font-family="Noto Serif TC,BiauKai,KaiTi,serif" font-size="31" letter-spacing="4">${line}</text></svg>`);
