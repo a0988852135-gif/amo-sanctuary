@@ -46,6 +46,7 @@ body::after{background:linear-gradient(180deg,rgba(4,12,26,.1),rgba(4,12,26,.2) 
 .product[data-product="chair"]{grid-area:chair}
 .product[data-product="pod"]{grid-area:pod}
 .product[data-product="companion"]{grid-area:fountain}
+html[data-animal="raven"] .product[data-product="companion"]{grid-area:pod}
 .product-media{
   --frame-gilt:color-mix(in srgb,#dab883 85%,var(--animal));
   position:relative;isolation:isolate;box-sizing:border-box;
@@ -182,6 +183,7 @@ html[data-animal="fox"] .product-grid{grid-template-areas:"gaming feeder" "keybo
     </article>
     <article class="product" data-product="companion">
       <figure class="product-media"><img src="../assets/catalog/companion-stand.jpg" alt="可依寵物體型調整的陪伴支架" loading="lazy" decoding="async"></figure>
+      <div class="product-variant-copy" data-animal="raven" hidden><h3>雙棲木支架</h3><p>雙層棲木搭配虹彩羽紋與可抽式底盤。依尺寸與材質報價。</p></div>
       <img class="product-copy-art" src="../assets/art/product-companion.svg?v=20261119" alt="毛陪陪視線支架。依毛孩體型與設備高度調整，遊戲途中也能一眼看見小小隊友。依尺寸與材質報價。"><button type="button" data-select-product="毛陪陪視線支架" aria-label="選擇毛陪陪視線支架"><img src="../assets/art/cta-select.svg?v=20261119" alt="選擇此珍藏"></button>
     </article>
   </section>
@@ -229,10 +231,10 @@ html[data-animal="fox"] .product-grid{grid-template-areas:"gaming feeder" "keybo
   gaming:{bear:'../assets/catalog/coffee-lion-crystal-desktop.png',raven:'../assets/catalog/starry-raven-eclipse-desktop.png',wolf:'../assets/catalog/frost-wolf-display-desktop.png',dragon:'../assets/catalog/flame-dragon-desktop.png',fox:'../assets/catalog/amber-fox-desk-approved-20261210.webp',rabbit:'../assets/catalog/wood-gaming-rabbit.jpg?v=20261120g',deer:'../assets/catalog/wood-gaming-deer.jpg?v=20261120g'},
   keyboard:Object.fromEntries(Object.keys(names).map(key=>[key,'keyboards/'+(key==='bear'?'lion':key)+'.webp'])),
   pod:{bear:'../assets/catalog/coffee-lion-climbing-lounge.png',raven:'../assets/catalog/starry-raven-pod.jpg?v=20261127',wolf:'../assets/catalog/frost-wolf-display-pod.png',fox:'../assets/catalog/amber-fox-pod.jpg?v=20261126',rabbit:'../assets/catalog/laurel-rabbit-angora-hide.png',dragon:'../assets/catalog/flame-dragon-ferret-hide.png',deer:'../assets/catalog/wood-pod-deer.jpg?v=20261120g'},
-  chair:{bear:'../assets/catalog/coffee-lion-crystal-chair.png',raven:'../assets/catalog/starry-raven-eclipse-chair.png',wolf:'../assets/catalog/frost-wolf-display-chair.png',dragon:'../assets/catalog/luxury-dragon-chair.jpg?v=20261126',fox:'../assets/catalog/amber-fox-chair-approved-20261210.webp',rabbit:'../assets/catalog/crescent-chair-herbivore.jpg?v=20261120g',deer:'../assets/catalog/crescent-chair-deer.jpg?v=20261120g'},
+  chair:{bear:'../assets/catalog/coffee-lion-crystal-chair.png',raven:'../assets/catalog/starry-raven-chair-approved-20261210.webp',wolf:'../assets/catalog/frost-wolf-display-chair.png',dragon:'../assets/catalog/luxury-dragon-chair.jpg?v=20261126',fox:'../assets/catalog/amber-fox-chair-approved-20261210.webp',rabbit:'../assets/catalog/crescent-chair-herbivore.jpg?v=20261120g',deer:'../assets/catalog/crescent-chair-deer.jpg?v=20261120g'},
   feeder:{dragon:'feeders/dragon.webp',wolf:'feeders/wolf.webp',deer:'feeders/deer.webp',cat:'feeders/cat.webp',raven:'feeders/raven.webp',rabbit:'feeders/rabbit.webp',fox:'feeders/fox.webp',bear:'feeders/lion.webp'},
-  fountain:{raven:'../assets/catalog/starry-raven-water-cup.png',bear:'../assets/catalog/coffee-lion-rock-fountain.png',rabbit:'../assets/catalog/laurel-rabbit-water-bottle.png',wolf:'../assets/catalog/frost-wolf-display-fountain.png',dragon:'../assets/catalog/flame-dragon-peony-fountain.png'},
-  companion:{fox:'../assets/catalog/amber-fox-companion.jpg?v=20261126',deer:'../assets/catalog/deer-companion.jpg?v=20261120g',cat:'../assets/catalog/moonstring-cat-companion-nightlight.jpg?v=20261127'}
+  fountain:{raven:'../assets/catalog/starry-raven-cup-approved-20261210.webp',bear:'../assets/catalog/coffee-lion-rock-fountain.png',rabbit:'../assets/catalog/laurel-rabbit-water-bottle.png',wolf:'../assets/catalog/frost-wolf-display-fountain.png',dragon:'../assets/catalog/flame-dragon-peony-fountain.png'},
+  companion:{raven:'../assets/catalog/starry-raven-perch-approved-20261210.webp',fox:'../assets/catalog/amber-fox-companion.jpg?v=20261126',deer:'../assets/catalog/deer-companion.jpg?v=20261120g',cat:'../assets/catalog/moonstring-cat-companion-nightlight.jpg?v=20261127'}
  };
  const fountainDescriptions={raven:'欄杆固定式陶瓷水杯，搭配側邊木踏台。依尺寸與材質報價。',bear:'大型貓用長橢圓淺槽，橋式出水口搭配透明金箔飾面。依容量與材質報價。',rabbit:'月桂兔的籠掛式滾珠水瓶，珠光固定環飾有安哥拉兔與乾燥花。依容量與材質報價。',wolf:'大型犬適用的寬口淺盆，後方弧口引出薄水流。依容量與材質報價。',dragon:'深紅陶釉牡丹引出水流，金龍與赤鱗沿盆身和底座展開。依容量與材質報價。'};
  const welcome=document.getElementById('animalWelcome');
@@ -244,7 +246,7 @@ html[data-animal="fox"] .product-grid{grid-template-areas:"gaming feeder" "keybo
  const pausedCatalogKinds=new Set(['gaming','chair','pod','companion']);
  // Only these two replacement images have been approved for the Amber Fox catalog.
  const approvedFoxKinds=new Set(['gaming','chair']);
- const isCatalogPaused=(animal,kind)=>pausedCatalogAnimals.has(animal)&&pausedCatalogKinds.has(kind)&&!(animal==='fox'&&approvedFoxKinds.has(kind));
+ const isCatalogPaused=(animal,kind)=>(animal==='raven'&&kind==='pod')||(pausedCatalogAnimals.has(animal)&&pausedCatalogKinds.has(kind)&&!(animal==='fox'&&approvedFoxKinds.has(kind)));
  function updateProductLabels(){
    productChoice.querySelectorAll('[data-fountain]').forEach(option=>{
      option.hidden=option.disabled=animalChoice.value!==names[option.dataset.fountain];
@@ -261,6 +263,7 @@ html[data-animal="fox"] .product-grid{grid-template-areas:"gaming feeder" "keybo
    });
    productChoice.querySelectorAll('[data-companion]').forEach(option=>{
      option.hidden=option.disabled=!art.companion[animalKey]||isCatalogPaused(animalKey,'companion');
+     option.label=animalKey==='raven'?'雙棲木支架':option.textContent;
      if(option.disabled&&option.selected)productChoice.value='';
    });
  }
