@@ -7,6 +7,7 @@
   <title>月光指引｜月照財來</title>
   <link rel="stylesheet" href="../sanctuary.css?v=20261211">
   <link rel="stylesheet" href="../atmosphere.css?v=20261123">
+  <link rel="stylesheet" href="../assets/moon-collection.css">
 </head>
 <body>
   <header class="site-header">
@@ -25,13 +26,43 @@
       <img class="full-scene" src="../assets/revelation.svg" alt="主神月亮角色形象，身後有月輪與星環。" decoding="async">
       <video class="full-scene scene-video" id="scene-video" data-src="../assets/scenes/revelation.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
       <span class="scene-light scene-light--moon" aria-hidden="true"></span>
+      <nav class="lotus-links" aria-label="月下典藏入口">
+        <a class="lotus-link lotus-link--posters" href="#posters"><span>映月圖冊</span></a>
+        <a class="lotus-link lotus-link--finances" href="#finances"><span>殿務收支</span></a>
+        <a class="lotus-link lotus-link--studies" href="#studies"><span>修習典藏</span></a>
+      </nav>
       <button class="scene-toggle" type="button" aria-controls="scene-video" hidden>播放動態</button>
     </figure>
     <img class="art-copy" src="../assets/art/revelation-copy.svg?v=20261119" alt="星環緩緩展開，主神將在月光中現身。請先安放心願，再把驚喜交給神諭；財務狀況仍建議交給自己掌管。">
+    <section class="moon-collection" aria-labelledby="moon-collection-title">
+      <h2 class="page-title-text" id="moon-collection-title">月下典藏</h2>
+      <details class="collection-folder" id="posters" name="moon-collection">
+        <summary>映月圖冊 <span>海報・宣傳照</span></summary>
+        <div class="collection-gallery">
+          <figure>
+            <img src="../assets/catalog/amber-fox-desk-approved-20261210.webp" alt="琥珀狐系列桌面組" loading="lazy" decoding="async">
+            <figcaption>琥珀狐・桌面組</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/catalog/extended-20261210/deer-gaming.webp" alt="森語鹿系列桌面組" loading="lazy" decoding="async">
+            <figcaption>森語鹿・桌面組</figcaption>
+          </figure>
+        </div>
+      </details>
+      <details class="collection-folder" id="finances" name="moon-collection">
+        <summary>殿務收支 <span>收入・支出</span></summary>
+        <p>暫無公開收支紀錄。</p>
+      </details>
+      <details class="collection-folder" id="studies" name="moon-collection">
+        <summary>修習典藏 <span>證照・作業展示</span></summary>
+        <p>暫無公開證照與作業。</p>
+      </details>
+    </section>
     <a class="nav-link back" href="../index.html" aria-label="返回中堂">返回中堂</a>
   </main>
   <script src="../assets/animal-theme.js?v=20261120f"></script>
   <script src="../assets/scene-video.js"></script>
+  <script src="../assets/moon-collection.js"></script>
 </body>
 </html>
 
