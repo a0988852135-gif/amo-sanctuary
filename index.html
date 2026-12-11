@@ -424,6 +424,26 @@ body::after{z-index:-1;background:linear-gradient(180deg,rgba(4,12,26,.18),rgba(
 .brand-moon{border-color:var(--animal);color:var(--animal);box-shadow:inset 0 0 14px var(--animal-soft),0 0 14px var(--animal-soft);text-shadow:0 0 12px var(--animal-soft)}
 .menu-toggle,.portal-symbol{border-color:color-mix(in srgb,var(--animal) 68%,transparent);color:var(--animal);box-shadow:0 0 12px var(--animal-soft)}
 .atelier-link{box-shadow:0 0 15px var(--animal-soft)}
+
+/* Fit the complete courtyard and its door targets between the header and viewport edge. */
+body{
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr);
+  height:100vh;
+  height:100dvh;
+}
+#main{min-height:0}
+.hero{
+  height:100%;
+  display:grid;
+  place-items:center;
+  container-type:size;
+}
+.hero-inner{
+  width:min(100%,calc((100vh - 76px) * 1672 / 941));
+  width:min(100%,calc(100cqh * 1672 / 941));
+  max-width:1672px;
+}
 </style>
 <link rel="stylesheet" href="atmosphere.css?v=20261124">
 </head>
@@ -446,32 +466,14 @@ body::after{z-index:-1;background:linear-gradient(180deg,rgba(4,12,26,.18),rgba(
 <main id="main">
   <section class="hero" id="sanctuary" aria-label="神諭殿堂中堂與三個隱藏機關">
     <div class="hero-inner">
-      <img class="hero-art" src="https://drive.google.com/thumbnail?id=1e4OgEQpiqC-C-TmCQOMcYxpp7tLjwoUR&sz=w2000" alt="AMO 神諭殿堂中堂場景" fetchpriority="high">
+      <img class="hero-art" src="assets/courtyard.png" width="1672" height="941" alt="AMO 神諭殿堂中堂場景" fetchpriority="high">
       <a class="door-target door-one" href="wishes/" aria-label="火把：開啟萬願祈殿"><span class="door-label">萬願祈殿</span></a>
       <a class="door-target door-two" href="revelation/" aria-label="星盤：開啟月光指引"><span class="door-label">月光指引</span></a>
       <a class="door-target door-three" href="bathing/" aria-label="古鐘：開啟沐浴神殿"><span class="door-label">沐浴神殿</span></a>
     </div>
   </section>
 
-  <section class="intro">
-    <div class="eyebrow">A QUIET PLACE FOR CREATION</div>
-    <img class="intro-title" src="assets/catalog/title-sanctuary.png" alt="在此，收藏靈感的回聲">
-    <img class="intro-copy-art" src="assets/art/sanctuary-copy.svg?v=20261119" alt="穿過殿門，尋訪影像、聲音與故事留下的痕跡。這裡是 AMO 的創作收藏所，也是每一道靈感得以安放的地方。">
-    <div class="ornament" aria-hidden="true">✧</div>
-  </section>
-
-  <section class="atelier-entry" aria-labelledby="atelierTitle">
-    <div class="atelier-entry-card">
-      <a class="atelier-title-link" id="atelierTitle" href="atelier/" aria-label="前往星月製造"><span class="atelier-title-crop"><img src="assets/catalog/title-atelier.png?v=20261119" alt="星月製造"></span></a>
-      <img class="atelier-copy-art" src="assets/art/atelier-intro.svg?v=20261119" alt="選擇你的守護動物與色彩，探索為你和毛孩而設的客製電競與生活珍藏。">
-    </div>
-  </section>
-
 </main>
-
-<footer class="footer" id="footer">
-  <span class="seal">☽</span>
-</footer>
 
 <script>
 (() => {
