@@ -89,3 +89,28 @@ main{width:min(var(--page-width),calc(100% - 36px));margin:0 auto 9vh;text-align
   mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(0deg,transparent 0,#000 11%,#000 89%,transparent 100%);
   mask-composite:intersect;
 }
+
+.scene-video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  visibility:hidden;
+}
+.has-video-frame .scene-video{visibility:visible}
+.has-video-frame>img.full-scene{opacity:0}
+.scene-toggle{
+  position:absolute;
+  right:clamp(8px,2vw,24px);
+  bottom:clamp(8px,2vw,24px);
+  z-index:2;
+  padding:8px 12px;
+  border:1px solid rgba(213,189,138,.55);
+  border-radius:4px;
+  background:rgba(7,21,42,.9);
+  color:var(--pale);
+  font:inherit;
+  font-size:13px;
+  cursor:pointer;
+}
+.scene-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
