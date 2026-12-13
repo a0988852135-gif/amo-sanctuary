@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天庫司財殿｜月光中堂</title>
+<link rel="stylesheet" href="../sanctuary.css">
+<link rel="stylesheet" href="../atmosphere.css">
+<link rel="stylesheet" href="ledger.css">
+</head>
+<body class="ledger-page">
+<main class="ledger">
+<nav class="top"><a href="../revelation/#finances">← 返回月光指引</a><a href="../atelier/">星月製造 ↗</a></nav>
+<header><p class="eyebrow">月光中堂　/　MOON SANCTUARY</p><h1>天庫司財殿</h1><p>模擬營運收支｜2026 年 10–12 月示範帳簿</p><p class="quiet">商品名稱與圖片取自星月製造。售價、成本與交易均為課堂虛構資料，不代表實際報價，不收集個資，也不接真實訂單或付款。</p></header>
+<section aria-labelledby="filters"><h2 id="filters">查閱帳簿</h2><div class="filter-grid"><label>起日<input type="date" id="from"></label><label>迄日<input type="date" id="to"></label><label>系列<select id="series"><option value="">全部系列</option></select></label><label>交易類型<select id="type"><option value="">全部類型</option><option value="sale">銷售</option><option value="refund">退款</option><option value="expense">營運支出</option></select></label><label>支出分類<select id="category"><option value="">全部分類</option><option>推廣</option><option>物流</option><option>行政</option><option>其他</option></select></label><label>搜尋<input id="search" type="search" placeholder="商品、系列或備註"></label></div></section>
+<section aria-labelledby="totals"><h2 id="totals">收支總覽</h2><div class="kpis" id="kpis" aria-live="polite"></div><p class="quiet">淨營收＝銷售減退款。總支出＝淨銷貨成本加營運支出；退款會沖回退貨商品的成本。</p></section>
+<section aria-labelledby="charts"><div class="row"><h2 id="charts">營運分析</h2><label>期間<select id="grain"><option value="month">按月</option><option value="week">按週</option><option value="day">按日</option><option value="year">按年</option></select></label></div>
+<div class="panels"><article><h3>營收與支出</h3><div id="bars"></div></article><article><h3>營收與淨利趨勢</h3><div id="trend"></div></article><article><h3>系列銷售額占比</h3><div id="share"></div></article><article><h3>營運支出分類</h3><div id="expenses"></div></article><article><h3>熱銷商品</h3><ol id="ranking"></ol></article><article><h3>營收目標</h3><label>模擬目標（NT$）<input type="number" id="goal" min="1" max="100000000" step="1" value="2200000"></label><div id="progress"></div></article></div></section>
+<section aria-labelledby="txn-title"><div class="row"><h2 id="txn-title">交易紀錄</h2><div class="actions"><button type="button" id="new">新增交易</button><button type="button" id="csv">匯出 CSV</button><button type="button" id="print">列印／另存 PDF</button><button type="button" id="reset">重設示範</button></div></div><p id="notice" role="status" aria-live="polite"></p><div class="scroll"><table><thead><tr><th>日期</th><th>類型</th><th>商品／分類</th><th>數量</th><th>收入變動</th><th>成本／支出</th><th>備註</th><th>操作</th></tr></thead><tbody id="records"></tbody></table></div><p class="quiet">變更只儲存在此瀏覽器。不會傳上網站或影響其他人的帳簿。</p></section>
+</main>
+<dialog id="dialog"><form id="form"><h2 id="formTitle">新增交易</h2><p id="error" role="alert"></p><div class="filter-grid"><label>日期<input type="date" id="date" required></label><label>類型<select id="kind"><option value="sale">銷售</option><option value="refund">退款</option><option value="expense">營運支出</option></select></label></div>
+<fieldset id="saleFields"><legend>商品資料</legend><label>商品<select id="product"></select></label><img id="productImg" alt="" width="140" height="84"><div class="filter-grid"><label>單價（NT$）<input id="price" type="number" min="1" max="10000000" step="1"></label><label>單件成本（NT$）<input id="cost" type="number" min="0" max="10000000" step="1"></label></div></fieldset>
+<fieldset id="refundFields" hidden><legend>原銷售單</legend><label>選擇原銷售<select id="origin"></select></label></fieldset>
+<label id="qtyField">數量<input id="qty" type="number" min="1" max="1000" step="1" value="1"></label>
+<fieldset id="expenseFields" hidden><legend>營運支出</legend><label>分類<select id="expCategory"><option>推廣</option><option>物流</option><option>行政</option><option>其他</option></select></label><label>支出金額（NT$）<input type="number" id="amount" min="1" max="10000000" step="1"></label></fieldset>
+<label>備註（請勿輸入個資）<input id="note" maxlength="100"></label><div class="actions"><button id="cancel" type="button">取消</button><button type="submit">儲存交易</button></div></form></dialog>
+<script src="../assets/animal-theme.js?v=20261120f"></script><script type="module" src="ledger.js"></script>
+</body></html>

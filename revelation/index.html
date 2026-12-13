@@ -9,11 +9,11 @@
   <link rel="stylesheet" href="../atmosphere.css?v=20261123">
   <link rel="stylesheet" href="../assets/moon-collection.css">
   <style>
-    #studies .study-files{margin:0 8px 20px;padding:0;list-style:none}
-    #studies .study-files li+li{margin-top:8px}
-    #studies .study-files a{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border:1px solid #b99a623d;border-radius:8px;color:inherit;text-decoration:none}
-    #studies .study-files a span{font-size:.85em;opacity:.82}
-    #studies .study-files a:is(:hover,:focus-visible){background:#e5c68414;border-color:#d2a85e}
+    :is(#studies,#finances) .study-files{margin:0 8px 20px;padding:0;list-style:none}
+    :is(#studies,#finances) .study-files li+li{margin-top:8px}
+    :is(#studies,#finances) .study-files a{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border:1px solid #b99a623d;border-radius:8px;color:inherit;text-decoration:none}
+    :is(#studies,#finances) .study-files a span{font-size:.85em;opacity:.82}
+    :is(#studies,#finances) .study-files a:is(:hover,:focus-visible){background:#e5c68414;border-color:#d2a85e}
     #studies .study-social{margin:0 8px 14px;border:1px solid #b99a6255;border-radius:8px}
     #studies .study-social summary{padding:12px 14px;cursor:pointer}
     #studies .study-social .collection-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));padding:0 10px 14px;gap:12px}
@@ -125,7 +125,8 @@
       </details>
       <details class="collection-folder" id="finances" name="moon-collection">
         <summary>殿務收支 <span>收入・支出</span></summary>
-        <p>暫無公開收支紀錄。</p>
+        <p>課堂模擬帳簿：三個月虛擬交易，金額不代表實際報價。</p>
+        <ul class="study-files"><li><a href="../finance/">開啟模擬營運收支 <span>前往天庫司財殿 ↗</span></a></li></ul>
       </details>
       <details class="collection-folder" id="studies" name="moon-collection">
         <summary>修習典藏 <span>證照・作業展示</span></summary>
