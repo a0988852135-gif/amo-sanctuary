@@ -13,7 +13,10 @@
     .wish-lotus>summary::-webkit-details-marker{display:none}
     .wish-lotus>summary::before{content:"";position:absolute;inset:2%;border-radius:50%;background:radial-gradient(ellipse,#ffe2a94a,transparent 68%);opacity:.45;pointer-events:none}
     .wish-lotus>summary:is(:hover,:focus-visible)::before,.wish-lotus[open]>summary::before{opacity:1}
-    .wish-lotus>summary span{position:relative;white-space:nowrap;padding:.16rem .65rem;border:1px solid #d5bd8a65;border-radius:2rem;background:#07152ae6;color:#f6e3b6;font-size:.8rem;letter-spacing:.06em}
+    .wish-lotus>summary span{position:absolute;bottom:100%;left:50%;transform:translate(-50%,3px);color:#f2dfb2;font-size:clamp(11px,1.7vw,15px);letter-spacing:.13em;line-height:1.4;white-space:nowrap;text-shadow:0 1px 4px #050b15,0 0 8px #ebc98bad;opacity:0;transition:opacity .18s ease-out,transform .18s ease-out;pointer-events:none}
+    .wish-lotus:not([open])>summary:is(:hover,:focus-visible) span{opacity:1;transform:translate(-50%,0)}
+    @media (hover:none){.wish-lotus:not([open])>summary span{opacity:.86;transform:translate(-50%,0)}}
+    @media (prefers-reduced-motion:reduce){.wish-lotus>summary span{transition:none}}
     .wish-lotus__links{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;padding:.45rem;border:1px solid #d5bd8a80;border-radius:.7rem;background:#07152af5;box-shadow:0 .4rem 1.2rem #0007}
     .wish-lotus:not([open]) .wish-lotus__links{display:none}
     .wish-lotus__links a{display:grid;place-items:center;min-height:44px;padding:0 .65rem;border:1px solid #d5bd8a55;border-radius:.45rem;color:#f6e3b6;white-space:nowrap;font-size:.87rem}
