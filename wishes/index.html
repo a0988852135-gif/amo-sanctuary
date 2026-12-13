@@ -7,6 +7,19 @@
   <title>萬願祈殿｜月照財來</title>
   <link rel="stylesheet" href="../sanctuary.css?v=20261211">
   <link rel="stylesheet" href="../atmosphere.css?v=20261123">
+  <style>
+    .wish-lotus{position:absolute;z-index:3;left:50%;bottom:7.4%;transform:translate(-50%,50%);width:clamp(84px,24%,245px)}
+    .wish-lotus>summary{position:relative;display:grid;place-items:end center;min-height:48px;height:clamp(48px,7vw,112px);padding:0 0 3px;border-radius:50%;list-style:none;cursor:pointer}
+    .wish-lotus>summary::-webkit-details-marker{display:none}
+    .wish-lotus>summary::before{content:"";position:absolute;inset:2%;border-radius:50%;background:radial-gradient(ellipse,#ffe2a94a,transparent 68%);opacity:.45;pointer-events:none}
+    .wish-lotus>summary:is(:hover,:focus-visible)::before,.wish-lotus[open]>summary::before{opacity:1}
+    .wish-lotus>summary span{position:relative;white-space:nowrap;padding:.16rem .65rem;border:1px solid #d5bd8a65;border-radius:2rem;background:#07152ae6;color:#f6e3b6;font-size:.8rem;letter-spacing:.06em}
+    .wish-lotus__links{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;padding:.45rem;border:1px solid #d5bd8a80;border-radius:.7rem;background:#07152af5;box-shadow:0 .4rem 1.2rem #0007}
+    .wish-lotus:not([open]) .wish-lotus__links{display:none}
+    .wish-lotus__links a{display:grid;place-items:center;min-height:44px;padding:0 .65rem;border:1px solid #d5bd8a55;border-radius:.45rem;color:#f6e3b6;white-space:nowrap;font-size:.87rem}
+    .wish-lotus__links a:hover{background:#d5bd8a26;border-color:#d5bd8a}
+    .wish-lotus :is(summary,a):focus-visible{outline:2px solid #f3cf86;outline-offset:2px}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -25,6 +38,13 @@
       <img class="full-scene" src="../assets/wishes.svg" alt="萬願祈殿的月夜願望場景。" decoding="async">
       <video class="full-scene scene-video" id="scene-video" data-src="../assets/scenes/wishes.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
       <span class="scene-light scene-light--wish" aria-hidden="true"></span>
+      <details class="wish-lotus">
+        <summary><span>LINE 貼圖入口</span></summary>
+        <nav class="wish-lotus__links" aria-label="萬願祈殿的 LINE 作品">
+          <a href="https://line.me/S/shop/sticker/author/6747398" target="_blank" rel="noopener noreferrer">LINE 貼圖</a>
+          <a href="https://line.me/S/shop/emoji/author/13130084" target="_blank" rel="noopener noreferrer">LINE 表情貼</a>
+        </nav>
+      </details>
       <button class="scene-toggle" type="button" aria-controls="scene-video" hidden>播放動態</button>
     </figure>
     <img class="art-copy" src="../assets/art/wishes-copy.svg?v=20261119" alt="在此留下想守護的願望，讓它隨星光升起。神諭負責聆聽與祝福，預算安排請留給理性的自己。">
