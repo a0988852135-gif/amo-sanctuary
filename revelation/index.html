@@ -8,6 +8,19 @@
   <link rel="stylesheet" href="../sanctuary.css?v=20261211">
   <link rel="stylesheet" href="../atmosphere.css?v=20261123">
   <link rel="stylesheet" href="../assets/moon-collection.css">
+  <style>
+    #studies .study-files{margin:0 8px 20px;padding:0;list-style:none}
+    #studies .study-files li+li{margin-top:8px}
+    #studies .study-files a{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border:1px solid #b99a623d;border-radius:8px;color:inherit;text-decoration:none}
+    #studies .study-files a span{font-size:.85em;opacity:.82}
+    #studies .study-files a:is(:hover,:focus-visible){background:#e5c68414;border-color:#d2a85e}
+    #studies .study-social{margin:0 8px 14px;border:1px solid #b99a6255;border-radius:8px}
+    #studies .study-social summary{padding:12px 14px;cursor:pointer}
+    #studies .study-social .collection-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));padding:0 10px 14px;gap:12px}
+    #studies .study-social a{display:block}
+    #studies a:focus-visible{outline:2px solid #d2a85e;outline-offset:2px}
+    @media(max-width:540px){#studies .study-social .collection-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -106,7 +119,26 @@
       </details>
       <details class="collection-folder" id="studies" name="moon-collection">
         <summary>修習典藏 <span>證照・作業展示</span></summary>
-        <p>暫無公開證照與作業。</p>
+        <ul class="study-files" aria-label="匿名檔案預覽">
+          <li><a href="previews/certificate.html">證照預覽 <span>開啟預覽 ↗</span></a></li>
+          <li><a href="previews/report-social.html">社群數據分析 <span>開啟預覽 ↗</span></a></li>
+          <li><a href="previews/report-analytics.html">GA4 流量分析 <span>開啟預覽 ↗</span></a></li>
+        </ul>
+        <details class="study-social">
+          <summary>社群圖文</summary>
+          <div class="collection-gallery" aria-label="社群圖文">
+            <figure><a href="../assets/studies/social-01.webp" aria-label="開啟社群圖文第 1 張"><img src="../assets/studies/social-01.webp" alt="社群圖文第 1 張" width="540" height="980" loading="lazy" decoding="async"></a></figure>
+            <figure><a href="../assets/studies/social-02.webp" aria-label="開啟社群圖文第 2 張"><img src="../assets/studies/social-02.webp" alt="社群圖文第 2 張" width="540" height="980" loading="lazy" decoding="async"></a></figure>
+            <figure><a href="../assets/studies/social-03.webp" aria-label="開啟社群圖文第 3 張"><img src="../assets/studies/social-03.webp" alt="社群圖文第 3 張" width="540" height="980" loading="lazy" decoding="async"></a></figure>
+            <figure><a href="../assets/studies/social-04.webp" aria-label="開啟社群圖文第 4 張"><img src="../assets/studies/social-04.webp" alt="社群圖文第 4 張" width="540" height="980" loading="lazy" decoding="async"></a></figure>
+            <figure><a href="../assets/studies/social-05.webp" aria-label="開啟社群圖文第 5 張"><img src="../assets/studies/social-05.webp" alt="社群圖文第 5 張" width="540" height="980" loading="lazy" decoding="async"></a></figure>
+            <figure><a href="../assets/studies/social-06.webp" aria-label="開啟社群圖文第 6 張"><img src="../assets/studies/social-06.webp" alt="社群圖文第 6 張" width="540" height="980" loading="lazy" decoding="async"></a></figure>
+            <figure><a href="../assets/studies/social-07.webp" aria-label="開啟社群圖文第 7 張"><img src="../assets/studies/social-07.webp" alt="社群圖文第 7 張" width="540" height="980" loading="lazy" decoding="async"></a></figure>
+            <figure><a href="../assets/studies/social-08.webp" aria-label="開啟社群圖文第 8 張"><img src="../assets/studies/social-08.webp" alt="社群圖文第 8 張" width="540" height="980" loading="lazy" decoding="async"></a></figure>
+            <figure><a href="../assets/studies/social-09.webp" aria-label="開啟社群圖文第 9 張"><img src="../assets/studies/social-09.webp" alt="社群圖文第 9 張" width="540" height="980" loading="lazy" decoding="async"></a></figure>
+            <figure><a href="../assets/studies/social-10.webp" aria-label="開啟社群圖文第 10 張"><img src="../assets/studies/social-10.webp" alt="社群圖文第 10 張" width="540" height="980" loading="lazy" decoding="async"></a></figure>
+          </div>
+        </details>
       </details>
     </section>
     <a class="nav-link back" href="../index.html" aria-label="返回中堂">返回中堂</a>
