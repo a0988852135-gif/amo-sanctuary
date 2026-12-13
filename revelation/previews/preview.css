@@ -1,3 +1,4 @@
+@import url("../../atmosphere.css?v=20261124");
 
 :root{color-scheme:light;--ink:#292128;--quiet:#6c5468;--paper:#fffcf6;--edge:#e7dccb}
 *{box-sizing:border-box}body{margin:0;background:#17121e;color:var(--ink);font:16px/1.75 system-ui,'Noto Sans TC',sans-serif}
@@ -8,3 +9,6 @@ header{border-bottom:1px solid var(--edge);margin-bottom:1.4rem}header p{color:v
 .illustrations{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.65rem;margin:.55rem 0 .8rem}.illustrations img{max-width:100%;width:min(225px,100%);height:auto;border-radius:.3rem;object-fit:contain}.certificate{width:100%;height:auto;display:block}
 a:focus-visible,.table-scroll:focus-visible{outline:2px solid #9d6b34}
 @media print{body{background:white;color:#111}main{margin:0;padding:0}nav{display:none}h2{break-after:avoid}img,tr{break-inside:avoid}}
+
+/* Keep the document paper unchanged; only match the surrounding hall. */
+@media screen{body{position:relative;isolation:isolate;min-height:100vh;background:#07152a}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}nav{color:#e8d4a4}}@media print{body::before{display:none!important}}
