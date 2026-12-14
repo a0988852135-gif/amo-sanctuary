@@ -13,3 +13,20 @@
  root.dataset.animal=key;
  if(document.body)document.body.dataset.diet=lightTheme?'light':'dark';
 })();
+
+/* Google Sites already supplies navigation around the embedded site. */
+(() => {
+  if (window.self === window.top) return;
+  const fromGoogleSites = (url) => {
+    try {
+      const host = new URL(url).hostname;
+      return host === 'sites.google.com' || host === 'gstatic.com' || host === 'www.gstatic.com';
+    } catch { return false; }
+  };
+  if (![document.referrer, ...Array.from(window.location.ancestorOrigins ?? [])].some(fromGoogleSites)) return;
+  const header = document.querySelector('body > header.site-header');
+  if (header) {
+    header.hidden = true;
+    header.style.setProperty('display', 'none', 'important');
+  }
+})();
