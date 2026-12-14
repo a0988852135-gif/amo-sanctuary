@@ -22,10 +22,21 @@
     @media(max-width:540px){#studies .study-social .collection-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
   <style>.line-collection{display:grid;grid-template-columns:minmax(100px,210px) 1fr;align-items:center;gap:1rem;margin:1rem 8px 1.6rem;padding:clamp(.75rem,3vw,1.5rem);border:1px solid #b99a6260;border-radius:12px;background:#e5c6840b}.line-collection img{display:block;width:100%;height:auto}.line-collection h3{margin:.2rem 0}.line-collection p{padding:0!important;margin:.35rem 0 .9rem!important}.line-collection-links{display:flex;flex-wrap:wrap;gap:.55rem}.line-collection-links a{color:inherit;border:1px solid #b99a6279;padding:.4em .8em;border-radius:5px;text-decoration:none}.line-collection-links a:is(:hover,:focus-visible){border-color:#e4c795;background:#e5c68419}@media(max-width:480px){.line-collection{grid-template-columns:1fr}.line-collection img{max-width:155px;margin:auto}}</style>
+<style id="honors-navigation">
+.site-header .brand-cluster{display:flex;align-items:center;gap:clamp(7px,1.25vw,15px);min-width:0}
+.site-header .brand-cluster .brand{flex:none}
+.site-header .brand-cluster .brand-name{overflow:hidden;text-overflow:ellipsis}
+.site-header .brand-cluster .honors-shortcut{flex:none;display:inline-flex;align-items:center;min-height:36px;color:#ead7a9;font:16px/1 "Noto Sans Egyptian Hieroglyphs","Segoe UI Historic",serif;text-decoration:none;text-shadow:0 0 9px #efd89855;white-space:nowrap}
+.site-header .brand-cluster .honors-shortcut:is(:hover,:focus-visible,[aria-current]){color:#f8e6b1;text-shadow:0 0 10px #efd89899}
+.site-header .brand-cluster .honors-shortcut:focus-visible{outline:1px solid #d6b276;outline-offset:3px}
+.site-header :is(.nav,.site-nav) .nav-link{color:#ead7a9}
+.site-header :is(.nav,.site-nav) .nav-link:is(:hover,:focus-visible,[aria-current]){color:#f5dfad}
+
+</style>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="../index.html" aria-label="月照財來神諭殿堂首頁"><span class="brand-moon" aria-hidden="true">☾</span><span class="brand-name">月照財來</span></a>
+    <div class="brand-cluster"><a class="brand" href="../index.html" aria-label="月照財來神諭殿堂首頁"><span class="brand-moon" aria-hidden="true">☾</span></a><a class="honors-shortcut" href="../honors/" aria-label="榮譽員工">𓃡 𓃦 𓃥</a><span class="brand-name">月照財來</span></div>
     <nav class="site-nav" aria-label="主要導覽">
       <a class="nav-link" href="../bathing/" aria-label="沐浴神殿">沐浴神殿</a>
       <a class="nav-link" href="../revelation/" aria-current="page">月光指引</a>
