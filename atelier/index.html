@@ -106,10 +106,21 @@ html[data-animal="raven"] .product[data-product="companion"]{grid-area:pod}
 <style>
 .animal-art{position:relative;overflow:visible}.animal-tag-asset{position:relative}.animal-tab:hover,.animal-tab:focus-visible{z-index:5;position:relative}
 </style>
+<style id="honors-navigation">
+.site-header .brand-cluster{display:flex;align-items:center;gap:clamp(7px,1.25vw,15px);min-width:0}
+.site-header .brand-cluster .brand{flex:none}
+.site-header .brand-cluster .brand-name{overflow:hidden;text-overflow:ellipsis}
+.site-header .brand-cluster .honors-shortcut{flex:none;display:inline-flex;align-items:center;min-height:36px;color:#ead7a9;font:16px/1 "Noto Sans Egyptian Hieroglyphs","Segoe UI Historic",serif;text-decoration:none;text-shadow:0 0 9px #efd89855;white-space:nowrap}
+.site-header .brand-cluster .honors-shortcut:is(:hover,:focus-visible,[aria-current]){color:#f8e6b1;text-shadow:0 0 10px #efd89899}
+.site-header .brand-cluster .honors-shortcut:focus-visible{outline:1px solid #d6b276;outline-offset:3px}
+.site-header :is(.nav,.site-nav) .nav-link{color:#ead7a9}
+.site-header :is(.nav,.site-nav) .nav-link:is(:hover,:focus-visible,[aria-current]){color:#f5dfad}
+
+</style>
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="../index.html" aria-label="返回月照財來中堂"><span class="brand-moon" aria-hidden="true">☾</span><span class="brand-name">月照財來</span></a>
+  <div class="brand-cluster"><a class="brand" href="../index.html" aria-label="返回月照財來中堂"><span class="brand-moon" aria-hidden="true">☾</span></a><a class="honors-shortcut" href="../honors/" aria-label="榮譽員工">𓃡 𓃦 𓃥</a><span class="brand-name">月照財來</span></div>
   <nav class="site-nav" aria-label="主要導覽">
     <a class="nav-link" href="../bathing/">沐浴神殿</a><a class="nav-link" href="../revelation/">月光指引</a><a class="nav-link" href="../wishes/">萬願祈殿</a><a class="nav-link" href="./" aria-current="page">星月製造</a>
   </nav>
