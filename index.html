@@ -446,14 +446,23 @@ body{
 }
 </style>
 <link rel="stylesheet" href="atmosphere.css?v=20261124">
+<style id="honors-navigation">
+.site-header .brand-cluster{display:flex;align-items:center;gap:clamp(7px,1.25vw,15px);min-width:0}
+.site-header .brand-cluster .brand{flex:none}
+.site-header .brand-cluster .brand-name{overflow:hidden;text-overflow:ellipsis}
+.site-header .brand-cluster .honors-shortcut{flex:none;display:inline-flex;align-items:center;min-height:36px;color:#ead7a9;font:16px/1 "Noto Sans Egyptian Hieroglyphs","Segoe UI Historic",serif;text-decoration:none;text-shadow:0 0 9px #efd89855;white-space:nowrap}
+.site-header .brand-cluster .honors-shortcut:is(:hover,:focus-visible,[aria-current]){color:#f8e6b1;text-shadow:0 0 10px #efd89899}
+.site-header .brand-cluster .honors-shortcut:focus-visible{outline:1px solid #d6b276;outline-offset:3px}
+.site-header :is(.nav,.site-nav) .nav-link{color:#ead7a9}
+.site-header :is(.nav,.site-nav) .nav-link:is(:hover,:focus-visible,[aria-current]){color:#f5dfad}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳至主要內容</a>
 <header class="site-header">
-  <a class="brand" href="#sanctuary" aria-label="月照財來神諭殿堂首頁">
-    <span class="brand-moon" aria-hidden="true">☾</span>
-    <span class="brand-name">月照眾生，財歸神殿</span>
-  </a>
+  <div class="brand-cluster"><a class="brand" href="#sanctuary" aria-label="月照財來神諭殿堂首頁">
+    <span class="brand-moon" aria-hidden="true">☾</span></a><a class="honors-shortcut" href="honors/" aria-label="榮譽員工">𓃡 𓃦 𓃥</a><span class="brand-name">月照眾生，財歸神殿</span></div>
   <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">選單</button>
   <nav class="nav" id="mainNav" aria-label="主要導覽">
     <a class="nav-link" href="bathing/" aria-label="沐浴神殿">沐浴神殿</a>
